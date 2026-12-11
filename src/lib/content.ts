@@ -142,6 +142,7 @@ export type Tier = {
   features: string[];
   highlight: boolean;
   cta: string;
+  ctaHref?: string;
 };
 
 export const pricing: Tier[] = [
@@ -194,6 +195,7 @@ export const pricing: Tier[] = [
     ],
     highlight: false,
     cta: "Talk to sales",
+    ctaHref: "https://risesitelab.com/#contact",
   },
 ];
 
@@ -201,7 +203,7 @@ export const finalCta = {
   headline: "Ready to ship at the speed of thought?",
   sub: "Set up your first agent in two minutes. No credit card. No commitment.",
   primary: { label: "Start your free 14-day trial", href: "#" },
-  secondary: { label: "Talk to sales", href: "#" },
+  secondary: { label: "Talk to sales", href: "https://risesitelab.com/#contact" },
 };
 
 export const footer = {

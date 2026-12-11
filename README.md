@@ -1,6 +1,6 @@
 # Lumen — Premium SaaS Landing Page
 
-A flagship portfolio piece built by [GrowthSite Lab](https://risesitelab.com).
+A flagship portfolio piece built by [GrowthSite](https://risesitelab.com/).
 Dark luxury aesthetic, glassmorphism surfaces, smooth motion, fast performance.
 
 **Live:** https://lumen.risesitelab.com
@@ -73,4 +73,4 @@ Total JS gzipped: ~88 KB (mostly React + framer-motion runtime, only loaded on i
 
 ## License
 
-Proprietary © 2026 GrowthSite Lab.
+Proprietary © 2026 GrowthSite.
