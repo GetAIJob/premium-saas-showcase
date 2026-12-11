@@ -13,6 +13,8 @@ export default defineConfig({
   },
   build: {
     inlineStylesheets: 'auto',
+    // /privacy → privacy.html so Cloudflare Pages serves the canonical URL without a trailing-slash redirect
+    format: 'file',
   },
   compressHTML: true,
 });
