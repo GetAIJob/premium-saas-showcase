@@ -1,17 +1,24 @@
 ---
 import "../styles/global.css";
+import GsHead from "../components/gs/GsHead.astro";
+import GsStudioStyle from "../components/gs/GsStudioStyle.astro";
+import GsDemoBar from "../components/gs/GsDemoBar.astro";
 
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+  /** Home page: head metadata + JSON-LD come from the GrowthSite kit (GsHead). */
+  gsHome?: boolean;
 }
 
 const {
   title = "Lumen — Your team's AI command center",
   description = "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
-  canonical = "https://lumen.risesitelab.com/",
+  canonical,
+  gsHome = false,
 } = Astro.props;
+const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
 ---
 
 <!doctype html>
@@ -23,23 +30,29 @@ const {
     <meta name="theme-color" content="#050816" />
     <meta name="color-scheme" content="dark" />
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {gsHome ? (
+      <GsHead />
+    ) : (
+      <>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {canonical && <link rel="canonical" href={canonical} />}
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://lumen.risesitelab.com/og-image.png" />
-    <meta property="og:site_name" content="Lumen" />
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        {canonical && <meta property="og:url" content={canonical} />}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Lumen" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://lumen.risesitelab.com/og-image.png" />
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+      </>
+    )}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -49,20 +62,7 @@ const {
     <link rel="preload" href="https://rsms.me/inter/inter.css" as="style" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
 
-    <!-- JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Lumen",
-      description: description,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      offers: {
-        "@type": "Offer",
-        price: "19.00",
-        priceCurrency: "USD",
-      },
-    })} />
+    <GsStudioStyle />
   </head>
   <body>
     <!-- Skip to content (a11y) -->
@@ -73,6 +73,9 @@ const {
     <main id="main">
       <slot />
     </main>
+
+    <!-- GrowthSite portfolio Demo Bar: direct child of <body>, outside transformed containers -->
+    <GsDemoBar />
 
     <!-- Fallback for no-JS / pre-hydration: ensure content is visible -->
     <noscript>
