@@ -219,12 +219,6 @@ export const footer = {
     { label: "Careers", href: "#" },
     { label: "Press", href: "#" },
   ],
-  resources: [
-    { label: "Docs", href: "#" },
-    { label: "API", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Status", href: "#" },
-  ],
   legal: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },
