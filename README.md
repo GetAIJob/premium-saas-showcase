@@ -9,13 +9,16 @@ Dark luxury aesthetic, glassmorphism surfaces, smooth motion, fast performance.
 
 - **Astro 5** — server-first, minimal JS
 - **Tailwind CSS v4** — CSS-first `@theme` config
-- **framer-motion** — for the few interactive islands (mesh background, pricing toggle, mobile menu, custom cursor)
+- **framer-motion** — hero mesh background only
+- **Vanilla scripts** — pricing toggle, mobile sheet, demo sign-in/sign-up forms
 - **TypeScript** — strict mode
 - **React 18** — only as the island runtime for framer-motion components
 
 ## Pages
 
 - `/` — landing (Hero, Trust, Features, How it works, Customers, Pricing, CTA, Footer)
+- `/about`, `/changelog` — product pages
+- `/sign-in`, `/sign-up` — demo forms (nothing is sent; `noindex`)
 - `/privacy` — Privacy Policy
 - `/terms` — Terms of Service
 
@@ -24,19 +27,19 @@ Dark luxury aesthetic, glassmorphism surfaces, smooth motion, fast performance.
 ```
 src/
 ├── components/
-│   ├── nav/        Navbar.astro, MobileMenu.tsx
+│   ├── nav/        Navbar.astro, MobileNav.astro
 │   ├── hero/       Hero.astro, MeshBackground.tsx, DashboardPreview.astro
 │   ├── trust/      LogoRow.astro
 │   ├── features/   BentoGrid.astro, BentoCard.astro
 │   ├── flow/       HowItWorks.astro
 │   ├── proof/      Testimonials.astro
-│   ├── pricing/    PricingSection.tsx (interactive toggle)
+│   ├── pricing/    PricingSection.astro (interactive toggle)
 │   ├── cta/        FinalCTA.astro
 │   ├── footer/     Footer.astro
 │   └── ui/         Cursor.tsx (desktop only)
 ├── layouts/        Base.astro
-├── lib/            content.ts (centralized copy)
-├── pages/          index.astro, privacy.astro, terms.astro
+├── data/           site.ts (copy, prices, changelog), seo.ts (metadata, sitemap)
+├── pages/          index, about, changelog, sign-in, sign-up, privacy, terms, 404, sitemap.xml.ts
 └── styles/         global.css (Tailwind v4 + design tokens)
 ```
 
