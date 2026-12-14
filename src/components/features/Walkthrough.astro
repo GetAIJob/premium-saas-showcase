@@ -1,0 +1,107 @@
+---
+/**
+ * "Follow one request through Lumen": six steps as WAI-ARIA tabs.
+ * All six panels are in the HTML; without JavaScript they stack (see <noscript>).
+ */
+import { features, walkthroughOrder } from "../../data/site";
+import StepVisual from "./StepVisual.astro";
+
+const steps = walkthroughOrder.map((key) => features.find((f) => f.key === key)!);
+---
+
+<section id="features" class="section relative">
+  <div class="container-page">
+    <div class="max-w-3xl mb-12 md:mb-16 reveal">
+      <span class="eyebrow">
+        <span class="w-1 h-1 rounded-full bg-cyan-300"></span>
+        Features
+      </span>
+      <h2 class="mt-4 text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-[-0.022em] leading-[1.05] sweep">
+        One workspace.{" "}
+        <br />
+        <span class="text-gradient">Every AI capability.</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-2xl">
+        Lumen unifies the tools you'd otherwise stitch together — orchestration,
+        knowledge, observability, and governance — into a single, fast interface.
+      </p>
+    </div>
+
+    <p id="wt-label" class="font-display font-semibold text-xl mb-5">Follow one request through Lumen</p>
+
+    <div class="wt grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-4 lg:gap-6 items-start">
+      <div id="wt-tabs" role="tablist" aria-labelledby="wt-label" aria-orientation="vertical" class="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+        {steps.map((f, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`wt-tab-${f.key}`}
+            aria-controls={`wt-panel-${f.key}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class="flex items-center gap-3 min-h-11 w-full text-left px-4 py-3 rounded-xl border border-white/[0.06] text-sm font-medium text-slate-300 cursor-pointer hover:bg-white/[0.04] aria-selected:border-cyan-300/50 aria-selected:bg-cyan-400/10 aria-selected:text-white"
+          >
+            <span aria-hidden="true" class="font-mono text-xs text-cyan-300">{String(i + 1).padStart(2, "0")}</span>
+            <span>{f.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="min-w-0">
+        {steps.map((f, i) => (
+          <div
+            role="tabpanel"
+            id={`wt-panel-${f.key}`}
+            aria-labelledby={`wt-tab-${f.key}`}
+            tabindex="0"
+            hidden={i !== 0}
+            class="wt-panel edge-light glass rounded-2xl p-5 md:p-7"
+          >
+            <h3 class="text-xl md:text-2xl font-display font-semibold tracking-tight">{f.title}</h3>
+            <p class="mt-2 text-sm md:text-[15px] text-slate-300 leading-relaxed min-h-[4.9rem] sm:min-h-[3.2rem]">{f.description}</p>
+            <StepVisual step={f.key} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Without JavaScript: no tabs, all six steps stacked. An earlier layer outranks Tailwind's [hidden] rule. -->
+  <noscript>
+    <style is:inline>
+      @layer theme { .wt-panel[hidden] { display: block !important; } }
+      .wt { grid-template-columns: minmax(0, 1fr) !important; }
+      #wt-tabs { display: none !important; }
+      .wt-panel + .wt-panel { margin-top: 1rem; }
+    </style>
+  </noscript>
+</section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("#wt-tabs [role=tab]")];
+  const select = (tab: HTMLButtonElement) =>
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls")!)!;
+      panel.hidden = !on;
+      panel.classList.toggle("is-run", on);
+    });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      const n = tabs.length;
+      const next =
+        e.key === "ArrowDown" || e.key === "ArrowRight" ? (i + 1) % n
+        : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (i - 1 + n) % n
+        : e.key === "Home" ? 0
+        : e.key === "End" ? n - 1
+        : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus();
+      select(tabs[next]);
+    });
+  });
+</script>

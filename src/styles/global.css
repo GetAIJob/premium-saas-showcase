@@ -33,6 +33,14 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Light-beam / glow motif, Lumen's signature. Blue to cyan only. */
+:root {
+  --beam-from: rgb(99 102 241 / 0.55);
+  --beam-to: rgb(34 211 238 / 0.45);
+  --glow: rgb(34 211 238 / 0.5);
+  --line-glow: rgb(103 232 249 / 0.6);
+}
+
 /* ─────────────────────────────────────────────────────────────────────────
    Base reset / globals
    ───────────────────────────────────────────────────────────────────────── */
@@ -243,14 +251,59 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Animations
+   Beam motif (decorative, static)
    ───────────────────────────────────────────────────────────────────────── */
 
-@keyframes drift-slow {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%      { transform: translate(40px, -30px) scale(1.05); }
-  66%      { transform: translate(-30px, 40px) scale(0.97); }
+@layer components {
+  .beam {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.35;
+    background: linear-gradient(90deg, transparent, var(--beam-from) 40%, var(--beam-to) 62%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 35%, #000 65%, transparent);
+    transform: rotate(28deg);
+    filter: blur(24px);
+  }
+
+  .glow-node {
+    background: radial-gradient(closest-side, var(--glow), transparent);
+  }
+
+  /* 1px gradient hairline around cards and windows. */
+  .edge-light {
+    position: relative;
+  }
+  .edge-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--line-glow), rgb(99 102 241 / 0.12) 30%, transparent 60%, rgb(99 102 241 / 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  /* Hairline light sweep under a section heading. */
+  .sweep::after {
+    content: "";
+    display: block;
+    width: min(16rem, 60%);
+    height: 1px;
+    margin-top: 1.25rem;
+    background: linear-gradient(90deg, var(--line-glow), transparent);
+  }
+  .text-center .sweep::after {
+    margin-inline: auto;
+    background: linear-gradient(90deg, transparent, var(--line-glow), transparent);
+  }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Animations
+   ───────────────────────────────────────────────────────────────────────── */
 
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
@@ -267,7 +320,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.animate-drift-slow { animation: drift-slow 18s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
 .animate-fade-up    { animation: fade-up 0.8s var(--ease-out-expo) both; }
 
@@ -280,12 +332,6 @@
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Hide cursor on devices without fine pointer */
-@media (hover: none), (pointer: coarse) {
-  .custom-cursor { display: none !important; }
-  body { cursor: auto !important; }
 }
 
 /* Respect reduced motion */

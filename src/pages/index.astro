@@ -2,21 +2,21 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/hero/Hero.astro";
 import LogoRow from "../components/trust/LogoRow.astro";
-import BentoGrid from "../components/features/BentoGrid.astro";
+import Walkthrough from "../components/features/Walkthrough.astro";
 import HowItWorks from "../components/flow/HowItWorks.astro";
 import Testimonials from "../components/proof/Testimonials.astro";
 import PricingSection from "../components/pricing/PricingSection.astro";
 import FinalCTA from "../components/cta/FinalCTA.astro";
-import Cursor from "../components/ui/Cursor.tsx";
+import AboutBuild from "../components/about/AboutBuild.astro";
 ---
 
 <Base page="home">
   <Hero />
   <LogoRow />
-  <BentoGrid />
+  <Walkthrough />
   <HowItWorks />
   <Testimonials />
   <PricingSection />
   <FinalCTA />
-  <Cursor client:idle />
+  <AboutBuild />
 </Base>

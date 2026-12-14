@@ -1,0 +1,169 @@
+---
+/**
+ * Product mock for the hero: pure HTML/SVG. The server renders a complete still state;
+ * the script only cycles the feed and drifts one counter while the mock is on screen.
+ */
+import { mock } from "../../data/site";
+
+const nodeX = mock.pipeline.map((_, i) => 34 + i * 68);
+const sidebar = ["Knowledge", "Workflows", "Audit log", "Integrations"];
+const runs = [
+  { name: "Triage", tone: "text-emerald-300" },
+  { name: "Researcher", tone: "text-cyan-300" },
+  { name: "Reviewer", tone: "text-indigo-300" },
+];
+---
+
+<figure id="agent-mock" class="relative w-full min-w-0 max-w-2xl lg:max-w-none mx-auto">
+  <figcaption class="sr-only">{mock.summary}</figcaption>
+  <div aria-hidden="true" class="edge-light glass-strong rounded-2xl overflow-hidden text-left shadow-[0_30px_120px_-30px_rgba(99,102,241,0.55)]">
+    <!-- Window chrome -->
+    <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/[0.06] bg-white/[0.02]">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+      </div>
+      <div class="text-[11px] font-mono text-slate-400 px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] whitespace-nowrap">{mock.url}</div>
+      <span class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-400 to-cyan-400"></span>
+    </div>
+
+    <div class="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[140px_minmax(0,1fr)]">
+      <!-- Sidebar (a tab row below sm) -->
+      <div class="border-b sm:border-b-0 sm:border-r border-white/[0.06] p-2 sm:p-3 bg-white/[0.015]">
+        <div class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-500 mb-2 px-2">Workspace</div>
+        <ul class="flex flex-wrap gap-x-1 text-xs sm:block sm:space-y-1">
+          <li class="px-2 py-1.5 rounded-md bg-indigo-500/10 text-indigo-200 font-medium">Agents</li>
+          {sidebar.map((s) => <li class="px-2 py-1.5 text-slate-400">{s}</li>)}
+        </ul>
+        <div class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-500 mt-5 mb-2 px-2">Active runs</div>
+        <ul class="hidden sm:block space-y-1 text-xs">
+          {runs.map((r) => (
+            <li class="px-2 py-1 text-slate-400 flex items-center justify-between">
+              <span>{r.name}</span>
+              <span class={r.tone}>●</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="min-w-0 p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-base font-display font-semibold tracking-tight">{mock.agent}</div>
+          <div class="flex gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[11px] bg-cyan-500/10 text-cyan-200 border border-cyan-500/20">Live</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/[0.04] text-slate-300 border border-white/[0.08]">{mock.model}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          {mock.kpis.map((k) => (
+            <div class="glass rounded-lg p-2.5 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 truncate">{k.label}</div>
+              <div class="text-lg font-display font-semibold leading-tight mt-0.5">{k.value}</div>
+              <div class={`text-[11px] ${k.tone}`}>{k.note}</div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Pipeline: five nodes, one packet -->
+        <div class="glass rounded-lg px-1 py-2">
+          <svg viewBox="0 0 340 56" class="block w-full h-auto">
+            <line x1={nodeX[0]} y1="20" x2={nodeX[4]} y2="20" stroke="#3b4a7a" stroke-width="1.5" />
+            {nodeX.map((x, i) => (
+              <g>
+                <circle class="mock-halo" cx={x} cy="20" r="17" fill="#22d3ee" style={`animation-delay:${i * 1.75}s`} />
+                <circle cx={x} cy="20" r="10" fill="#0b1026" stroke={i === 1 ? "#22d3ee" : "#6366f1"} stroke-width="1.6" />
+                <circle cx={x} cy="20" r="3" fill="#a5b4fc" />
+                <text x={x} y="49" text-anchor="middle" font-size="11" fill="#cbd5e1">{mock.pipeline[i]}</text>
+              </g>
+            ))}
+            <circle class="mock-packet" cx={nodeX[0]} cy="20" r="4" fill="#67e8f9" />
+          </svg>
+        </div>
+
+        <div class="glass rounded-lg px-3 py-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Recent activity</div>
+            <div class="text-[10px] font-mono text-slate-500">last 5 min</div>
+          </div>
+          <ul id="mock-feed" class="h-[120px] overflow-hidden text-[12px] leading-6">
+            {mock.feed.map((f) => (
+              <li class="flex items-center gap-2.5 h-6">
+                <span class={`w-1.5 h-1.5 flex-none rounded-full ${f.dot}`}></span>
+                <span class="min-w-0 truncate text-slate-300">
+                  {f.verb}
+                  {f.ticket > 0 && <Fragment>{" "}<span class="t font-mono text-cyan-200">#{f.ticket}</span>{" "}{f.rest}</Fragment>}
+                </span>
+                <span class="age ml-auto text-slate-500 font-mono text-[10px]">{f.age}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 text-[11px] uppercase tracking-wider text-slate-500">
+          <span>Active agents <span class="ml-1 text-sm font-display font-semibold text-cyan-200">{mock.activeAgents}</span></span>
+          <span>Actions / min <span id="mock-apm" class="ml-1 inline-block min-w-[3.2em] text-sm font-display font-semibold text-cyan-200 tabular-nums" data-base={mock.actionsPerMinute}>{mock.actionsPerMinute.toLocaleString("en-US")}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style is:global>
+  .mock-halo { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    #agent-mock.is-live .mock-packet { animation: mock-packet 7s linear infinite; will-change: transform; }
+    #agent-mock.is-live .mock-halo { animation: mock-halo 7s ease-out infinite both; }
+    #agent-mock.is-live li.is-new { animation: mock-feed-in 0.4s ease-out; }
+  }
+  @keyframes mock-packet { to { transform: translateX(272px); } }
+  @keyframes mock-halo { 0% { opacity: 0.4; } 18%, 100% { opacity: 0; } }
+  @keyframes mock-feed-in { from { opacity: 0; transform: translateY(-10px); } }
+</style>
+
+<script>
+  const mockEl = document.getElementById("agent-mock");
+  const feed = document.getElementById("mock-feed");
+  const apm = document.getElementById("mock-apm");
+  if (mockEl && feed && apm) {
+    const ages = ["now", "12s", "38s", "1m", "2m"];
+    const base = Number(apm.dataset.base);
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let ticket = 7421;
+    let value = base;
+    let timer = 0;
+    let seen = false;
+
+    const tick = () => {
+      const line = feed.lastElementChild as HTMLElement;
+      const t = line.querySelector(".t");
+      if (t) t.textContent = `#${++ticket}`;
+      line.classList.remove("is-new");
+      feed.prepend(line);
+      void line.offsetWidth; // restart the slide-in
+      line.classList.add("is-new");
+      feed.querySelectorAll(".age").forEach((el, i) => (el.textContent = ages[i]));
+      // drift within ±3% of the base value
+      value = Math.min(base * 1.03, Math.max(base * 0.97, value + Math.round(Math.random() * 14 - 7)));
+      apm.textContent = Math.round(value).toLocaleString("en-US");
+    };
+
+    const sync = () => {
+      const run = seen && !document.hidden && !still.matches;
+      mockEl.classList.toggle("is-live", run);
+      if (run && !timer) timer = window.setInterval(tick, 2400);
+      else if (!run && timer) {
+        clearInterval(timer);
+        timer = 0;
+      }
+    };
+
+    new IntersectionObserver((entries) => {
+      seen = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(mockEl);
+    document.addEventListener("visibilitychange", sync);
+    still.addEventListener("change", sync);
+  }
+</script>

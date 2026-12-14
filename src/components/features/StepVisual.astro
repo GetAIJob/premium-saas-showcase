@@ -1,0 +1,125 @@
+---
+/** Decorative visual of one walkthrough step, with its text description. */
+interface Props { step: string }
+const { step } = Astro.props;
+
+const alt: Record<string, string> = {
+  orchestration: "Triage hands ticket 7421 to Researcher, which hands its findings to Reviewer.",
+  knowledge: "Docs, conversations and decisions are linked to one agent; 142 new docs were indexed from Notion.",
+  routing: "Each task goes to a model: long documents to Claude, ticket tagging to Llama, private data to a private model, drafting to GPT-4.",
+  workflow: "A trigger branches the run, a failed step is retried, then the result is delivered.",
+  audit: "A log of agent actions, each with a policy check marked passed or flagged.",
+  collaboration: "Three teammates, MA, LC and PS, work in one shared session with a comment on a workflow.",
+};
+
+const agents = [["Triage", "reads ticket #7421"], ["Researcher", "gathers context"], ["Reviewer", "approves the answer"]];
+const routes = [
+  { task: "Summarise a long contract", model: "Claude", why: "long context", on: true },
+  { task: "Tag an incoming ticket", model: "Llama", why: "low latency", on: false },
+  { task: "Draft a customer reply", model: "GPT-4", why: "general drafting", on: false },
+  { task: "Review payroll notes", model: "Private model", why: "private data", on: false },
+];
+const log = [
+  { time: "09:41:02", text: "Routed #7421 → Researcher", ok: true },
+  { time: "09:40:36", text: "Resolved #7415 with summary", ok: true },
+  { time: "09:40:14", text: "Escalated #7408 → human review", ok: false },
+  { time: "09:39:12", text: "Indexed 142 new docs from Notion", ok: true },
+];
+const people = [["MA", "#67e8f9"], ["LC", "#c4b5fd"], ["PS", "#a5b4fc"]];
+const node = "rounded-lg border border-indigo-300/30 bg-[#0b1026] px-3 py-2 text-center text-xs sm:text-sm text-slate-200";
+const arrow = "text-cyan-300 text-center";
+---
+
+<p class="sr-only">{alt[step]}</p>
+<div aria-hidden="true" class="mt-5 rounded-xl border border-white/[0.06] bg-black/20 p-3 sm:p-5 min-h-[300px] sm:min-h-[260px] flex flex-col justify-center gap-3">
+  {step === "orchestration" && (
+    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
+      {agents.map(([name, job], i) => (
+        <Fragment>
+          {i > 0 && <div class={`${arrow} rotate-90 sm:rotate-0`}>→</div>}
+          <div class={`wt-anim ${node}`} style={`animation-delay:${i * 0.35}s`}>
+            <div class="font-semibold">{name}</div>
+            <div class="text-slate-400 text-xs">{job}</div>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  )}
+
+  {step === "knowledge" && (
+    <Fragment>
+      <div class="grid grid-cols-3 gap-2">
+        {["Docs", "Conversations", "Decisions"].map((n, i) => <div class={`wt-anim ${node} !px-1`} style={`animation-delay:${i * 0.2}s`}>{n}</div>)}
+      </div>
+      <svg viewBox="0 0 300 50" class="w-full h-12" fill="none" stroke="#67e8f9" stroke-width="1.2" preserveAspectRatio="none">
+        <path d="M50 0 L150 50 M150 0 L150 50 M250 0 L150 50" />
+      </svg>
+      <div class={`${node} self-center !border-cyan-300/60`}>Researcher agent</div>
+      <div class="text-center text-xs text-slate-400">Indexed 142 new docs from Notion</div>
+    </Fragment>
+  )}
+
+  {step === "routing" && (
+    <ul class="space-y-2">
+      {routes.map((r, i) => (
+        <li class={`wt-anim flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 text-xs sm:text-sm ${r.on ? "border-cyan-300/60 bg-cyan-400/10" : "border-white/[0.08]"}`} style={`animation-delay:${i * 0.15}s`}>
+          <span class="text-slate-200">{r.task}</span>
+          <span class="ml-auto font-mono text-xs rounded-md border border-white/10 px-2 py-0.5 text-cyan-200">{r.model}</span>
+          <span class="text-xs text-slate-400 sm:w-28">{r.why}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {step === "workflow" && (
+    <div class="grid gap-2 justify-items-center">
+      <div class={`wt-anim ${node}`}>Trigger: new ticket</div>
+      <div class={arrow}>↓</div>
+      <div class="grid grid-cols-2 gap-3 w-full max-w-sm">
+        <div class={`wt-anim ${node}`} style="animation-delay:.35s">Branch: simple → answer</div>
+        <div class={`wt-anim ${node} !border-dashed !border-cyan-300/60`} style="animation-delay:.5s">Branch: complex → retry ↻</div>
+      </div>
+      <div class={arrow}>↓</div>
+      <div class={`wt-anim ${node}`} style="animation-delay:.8s">Deliver</div>
+    </div>
+  )}
+
+  {step === "audit" && (
+    <ul class="relative overflow-hidden space-y-2">
+      {log.map((l) => (
+        <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-white/[0.08] px-3 py-2 text-xs sm:text-sm">
+          <span class="font-mono text-slate-400">{l.time}</span>
+          <span class="text-slate-200 min-w-0">{l.text}</span>
+          <span class={`ml-auto rounded-full px-2 py-0.5 text-xs ${l.ok ? "bg-emerald-400/10 text-emerald-300" : "bg-violet-400/15 text-violet-200"}`}>{l.ok ? "passed" : "flagged"}</span>
+        </li>
+      ))}
+      <li class="wt-scan pointer-events-none absolute inset-x-0 top-0 h-px !mt-0 bg-cyan-300 opacity-0"></li>
+    </ul>
+  )}
+
+  {step === "collaboration" && (
+    <Fragment>
+      <div class={`${node} self-stretch`}>Shared session: ticket-resolution workflow</div>
+      <div class="grid grid-cols-3 gap-2 py-3">
+        {people.map(([name, color], i) => (
+          <div class="wt-anim flex flex-col items-center gap-1.5" style={`animation-delay:${i * 0.25}s`}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill={color}><path d="M3 2 L3 19 L9 14 L13 22 L16 21 L12 13 L20 12 Z" /></svg>
+            <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-white/10" style={`color:${color}`}>{name}</span>
+          </div>
+        ))}
+      </div>
+      <div class={`wt-anim ${node} self-center`} style="animation-delay:.8s">
+        <span class="font-semibold text-cyan-200">PS:</span> Add a review step before delivery?
+      </div>
+    </Fragment>
+  )}
+</div>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-panel.is-run .wt-anim { animation: wt-in 0.5s ease-out both; }
+    .wt-panel.is-run .wt-scan { animation: wt-scan 1.6s ease-in-out; }
+  }
+  @keyframes wt-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes wt-scan { 0% { top: 0; opacity: 0.9; } 100% { top: 100%; opacity: 0; } }
+</style>

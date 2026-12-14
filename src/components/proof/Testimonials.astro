@@ -9,7 +9,7 @@ import { testimonials } from "../../data/site";
         <span class="w-1 h-1 rounded-full bg-cyan-300"></span>
         Customers
       </span>
-      <h2 class="mt-4 text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-[-0.022em] leading-[1.05]">
+      <h2 class="mt-4 text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-[-0.022em] leading-[1.05] sweep">
         Loved by teams who <span class="text-gradient">ship fast</span>.
       </h2>
     </div>
@@ -17,7 +17,7 @@ import { testimonials } from "../../data/site";
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
       {testimonials.map((t, i) => (
         <figure
-          class="reveal glass rounded-2xl p-7 md:p-8 hover:border-white/[0.14] transition-colors duration-500"
+          class="reveal glass edge-light rounded-2xl p-7 md:p-8 hover:border-white/[0.14] transition-colors duration-500"
           style={`transition-delay: ${i * 100}ms;`}
         >
           <svg aria-hidden="true" class="w-7 h-7 text-indigo-300/40 mb-4" viewBox="0 0 24 24" fill="currentColor">
