@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 
 /**
  * Animated mesh background — three radial gradients drifting independently.
@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
  */
 export default function MeshBackground() {
   return (
+    // reducedMotion="user": no drifting transforms for visitors who ask for less motion.
+    <MotionConfig reducedMotion="user">
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Indigo bloom — top-left */}
       <motion.div
@@ -73,5 +75,6 @@ export default function MeshBackground() {
         }}
       />
     </div>
+    </MotionConfig>
   );
 }
