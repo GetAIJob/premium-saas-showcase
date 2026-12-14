@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import PageShell from "../components/page/PageShell.astro";
+import { formatDate } from "../data/blog";
+
+const built = new Date();
+const components = [
+  ["Web app", "The workspace you sign in to"],
+  ["API", "Programmatic access to agents, pipelines and runs"],
+  ["Agent runtime", "Executes pipeline steps and hand-offs"],
+  ["Knowledge indexing", "Adds new documents to the knowledge graph"],
+  ["Audit log", "Records actions and policy checks"],
+];
+---
+
+<Base page="status">
+  <PageShell crumb="Status" h1="System status" illustrative>
+    <p slot="intro" class="mt-6 rounded-xl border border-emerald-300/30 bg-emerald-400/10 px-5 py-4 text-lg font-display font-semibold !text-emerald-200">
+      All systems operational
+    </p>
+
+    <p>
+      Updated <time datetime={built.toISOString().slice(0, 10)}>{formatDate(built)}</time>.
+    </p>
+
+    <table>
+      <thead><tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">State</th></tr></thead>
+      <tbody>
+        {components.map(([name, what]) => (
+          <tr>
+            <th scope="row">{name}</th>
+            <td>{what}</td>
+            <td><span class="text-emerald-300">Operational</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Past incidents</h2>
+    <p>No incidents reported.</p>
+
+    <h2>If something looks wrong</h2>
+    <p>
+      Check the run in your <a href="/docs">audit log</a> first: it shows the last successful step and any
+      flagged policy check. Recent product changes are listed in the <a href="/changelog">changelog</a>, and
+      the <a href="/api">API reference</a> explains the error codes.
+    </p>
+  </PageShell>
+</Base>

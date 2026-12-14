@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageShell from "../../components/page/PageShell.astro";
+import { formatDate, readingTime } from "../../data/blog";
+import { postSeoKeys } from "../../data/seo";
+
+export async function getStaticPaths() {
+  return (await getCollection("blog")).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const page = postSeoKeys[post.id];
+if (!page) throw new Error(`Add an SEO entry for blog post "${post.id}" in src/data/seo.ts`);
+---
+
+<Base page={page}>
+  <PageShell crumb={post.data.title} h1={post.data.title} parent={{ name: "Blog", path: "/blog" }}>
+    <p slot="intro" class="mt-5 text-sm text-slate-400">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      {" · "}{readingTime(post.body)} min read · By Lumen
+    </p>
+    <Content />
+    <p><a href="/blog">All articles on the Lumen blog</a></p>
+  </PageShell>
+</Base>

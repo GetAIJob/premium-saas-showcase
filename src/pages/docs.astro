@@ -1,0 +1,107 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import PageShell from "../components/page/PageShell.astro";
+import { howItWorks } from "../data/site";
+
+const pipeline = `name: ticket-resolution
+trigger:
+  type: ticket.created
+
+agents:
+  - id: agent-triage
+    task: classify the request
+  - id: agent-research
+    task: gather context from the knowledge graph
+  - id: agent-review
+    task: check the answer before delivery
+
+routing:
+  - when: input.is_long
+    model: claude
+  - when: input.is_private
+    model: private
+  - default: llama
+
+policy:
+  check: every_output
+  on_flag: human_review`;
+---
+
+<Base page="docs">
+  <PageShell
+    crumb="Docs"
+    h1="Documentation"
+    illustrative
+    toc={[
+      { id: "quickstart", label: "Quickstart" },
+      { id: "concepts", label: "Core concepts" },
+      { id: "example", label: "Example pipeline" },
+      { id: "next", label: "Next steps" },
+    ]}
+  >
+    <p slot="intro" class="mt-6 text-lg text-slate-300 leading-[1.75]">
+      Lumen is one workspace for agents, team knowledge and workflows. This guide takes you from a new
+      workspace to a pipeline in production, then explains the ideas you will meet along the way.
+    </p>
+
+    <h2 id="quickstart">Quickstart</h2>
+    <p>Setting up follows the same three steps shown on the home page.</p>
+    {howItWorks.map((s) => (
+      <Fragment>
+        <h3>{s.step} {s.title}</h3>
+        <p>{s.description}</p>
+      </Fragment>
+    ))}
+    <p>
+      A good first pipeline is small: one data source, one trigger and two agents, where the second agent
+      checks the work of the first. Run it on a few real requests, read what was recorded for each action,
+      and only then add branches or more agents. Small pipelines are easier to reason about, and the habit
+      of reading the record early makes later problems much quicker to find.
+    </p>
+
+    <h2 id="concepts">Core concepts</h2>
+    <h3>Agents</h3>
+    <p>
+      An agent is a specialist with one job, its own instructions and a list of what it may access. Narrow
+      agents are easier to test than one agent that tries to do everything. A triage agent, for example,
+      reads an incoming request and decides who should handle it.
+    </p>
+    <h3>Pipelines</h3>
+    <p>
+      A pipeline connects a trigger to a series of agents. Each hand-off passes the relevant context along,
+      so the next agent does not start from zero. Pipelines can branch on an agent's result and retry a
+      failed step without running everything again.
+    </p>
+    <h3>Routing</h3>
+    <p>
+      Routing rules choose the model for each task: long documents, short replies and private data do not
+      need the same one. A fallback keeps the pipeline running when a model is unavailable. Read more in
+      <a href="/blog/model-routing">choosing the right model for each task</a>.
+    </p>
+    <h3>Guardrails</h3>
+    <p>
+      Guardrails are policy checks applied to agent outputs. A passed check lets the work continue; a
+      flagged one stops it and asks a person to look.
+    </p>
+    <h3>Audit log</h3>
+    <p>
+      Every action is traced: which agent acted, what it used, which model answered and how the policy
+      check ended. The log is where reviews start.
+    </p>
+
+    <h2 id="example">Example pipeline</h2>
+    <p>
+      This definition describes the request shown in the product preview: a new ticket is classified,
+      researched and reviewed, with a routing rule and a policy check.
+    </p>
+    <Code code={pipeline} lang="yaml" theme="github-dark-high-contrast" wrap />
+
+    <h2 id="next">Next steps</h2>
+    <ul>
+      <li>Create and run pipelines from code with the <a href="/api">API reference</a>.</li>
+      <li>See how access and compliance work on the <a href="/security">security page</a>.</li>
+      <li>Follow product updates in the <a href="/changelog">changelog</a>.</li>
+    </ul>
+  </PageShell>
+</Base>

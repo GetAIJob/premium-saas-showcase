@@ -1,0 +1,102 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import PageShell from "../components/page/PageShell.astro";
+
+const endpoints = [
+  {
+    id: "list-agents",
+    route: "GET /agents",
+    purpose: "List the agents in your workspace.",
+    body: { data: [{ id: "agent-triage", status: "live", model: "claude" }] },
+  },
+  {
+    id: "create-run",
+    route: "POST /runs",
+    purpose: "Start a run of a pipeline with an input.",
+    body: { id: "run_example", pipeline: "ticket-resolution", status: "queued" },
+  },
+  {
+    id: "get-run",
+    route: "GET /runs/{id}",
+    purpose: "Read the status and steps of one run.",
+    body: { id: "run_example", status: "completed", steps: [{ agent: "agent-triage", result: "routed" }] },
+  },
+  {
+    id: "create-pipeline",
+    route: "POST /pipelines",
+    purpose: "Create a pipeline from a trigger and a list of agents.",
+    body: { id: "ticket-resolution", agents: ["agent-triage", "agent-research", "agent-review"] },
+  },
+  {
+    id: "list-models",
+    route: "GET /models",
+    purpose: "List the models available to routing rules.",
+    body: { data: [{ id: "claude" }, { id: "gpt" }, { id: "llama" }, { id: "private" }] },
+  },
+  {
+    id: "audit-log",
+    route: "GET /audit-log",
+    purpose: "Read traced actions and their policy check results.",
+    body: { data: [{ action: "route", agent: "agent-triage", policy: "passed" }] },
+  },
+];
+---
+
+<Base page="api">
+  <PageShell
+    crumb="API"
+    h1="API reference"
+    illustrative
+    toc={[
+      { id: "base-url", label: "Base URL" },
+      { id: "authentication", label: "Authentication" },
+      { id: "endpoints", label: "Endpoints" },
+      { id: "errors", label: "Errors" },
+    ]}
+  >
+    <p slot="intro" class="mt-6 text-lg text-slate-300 leading-[1.75]">
+      A REST interface to the workspace: manage agents and pipelines, start runs and read the audit log.
+      Requests and responses use JSON. The concepts behind each resource are explained in the
+      <a href="/docs" class="text-cyan-300 underline underline-offset-4">documentation</a>.
+    </p>
+
+    <h2 id="base-url">Base URL</h2>
+    <p>All paths below are relative to <code>https://api.lumen.app/v1</code>.</p>
+
+    <h2 id="authentication">Authentication</h2>
+    <p>
+      Send your key as a Bearer token in the <code>Authorization</code> header of every request. Keep keys on
+      the server and never put them in browser code. The key decides which workspace you act in, and role
+      permissions apply to it as they do to a person.
+    </p>
+    <Code code={`Authorization: Bearer YOUR_API_KEY\nContent-Type: application/json`} lang="http" theme="github-dark-high-contrast" wrap />
+
+    <h2 id="endpoints">Endpoints</h2>
+    <table>
+      <thead><tr><th scope="col">Endpoint</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        {endpoints.map((e) => (
+          <tr>
+            <td><a href={`#${e.id}`}><code>{e.route}</code></a></td>
+            <td>{e.purpose}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {endpoints.map((e) => (
+      <Fragment>
+        <h3 id={e.id}><code>{e.route}</code></h3>
+        <p>{e.purpose} Example response:</p>
+        <Code code={JSON.stringify(e.body, null, 2)} lang="json" theme="github-dark-high-contrast" wrap />
+      </Fragment>
+    ))}
+
+    <h2 id="errors">Errors</h2>
+    <p>
+      The API uses standard HTTP status codes. A missing or invalid key returns 401, a key without the
+      required role returns 403, and an unknown resource returns 404. See <a href="/security">security</a>
+      for access control, or the <a href="/changelog">changelog</a> for recent changes.
+    </p>
+  </PageShell>
+</Base>

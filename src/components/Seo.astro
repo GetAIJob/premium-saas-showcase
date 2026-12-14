@@ -35,7 +35,8 @@ function jsonLd() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: p.crumb, item: url },
+          ...(p.parent ? [{ "@type": "ListItem", position: 2, name: p.parent.name, item: new URL(p.parent.path, SITE_URL).href }] : []),
+          { "@type": "ListItem", position: p.parent ? 3 : 2, name: p.crumb, item: url },
         ],
       },
     ],

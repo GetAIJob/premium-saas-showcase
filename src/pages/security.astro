@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import PageShell from "../components/page/PageShell.astro";
+---
+
+<Base page="security">
+  <PageShell
+    crumb="Security"
+    h1="Security"
+    toc={[
+      { id: "audit", label: "Audit & guardrails" },
+      { id: "access", label: "Access control" },
+      { id: "compliance", label: "Compliance" },
+      { id: "deployment", label: "Deployment" },
+    ]}
+  >
+    <p slot="intro" class="mt-6 text-lg text-slate-300 leading-[1.75]">
+      Agents act on behalf of your team, so the workspace is built to show what they did, limit who can change
+      them and stop work that breaks a rule.
+    </p>
+
+    <h2 id="audit">Audit &amp; guardrails</h2>
+    <p>
+      Every action is traced: the agent, the context it used, the model that answered and the result. Outputs
+      are policy-checked before the pipeline continues. A flagged output goes to a person, and their decision
+      is recorded next to the original action, so a later review can follow the whole request. Why this
+      matters is explained in <a href="/blog/audit-trail">why every agent action needs an audit trail</a>.
+    </p>
+
+    <h2 id="access">Access control</h2>
+    <p>
+      The Team plan includes role-based access control (RBAC), so you decide who can build agents, change
+      routing rules or read the audit log. Enterprise adds single sign-on with SSO and SAML, and SCIM for
+      managing members from your identity provider.
+    </p>
+    <ul>
+      <li>Give each agent access only to the data its task needs.</li>
+      <li>Separate the people who edit policies from the people who run pipelines.</li>
+      <li>Remove access in one place when someone changes role.</li>
+    </ul>
+
+    <h2 id="compliance">Compliance</h2>
+    <p>
+      The Enterprise plan includes SOC 2 Type II and a data processing agreement (DPA). The
+      <a href="/privacy">privacy policy</a> describes what data is collected and why, and the
+      <a href="/terms">terms of service</a> set out acceptable use of the workspace.
+    </p>
+
+    <h2 id="deployment">Deployment</h2>
+    <p>
+      Enterprise customers can choose a self-hosted deployment, which keeps the workspace and its data in
+      their own environment. Routing rules can also send sensitive tasks to a private model only, as shown in
+      the <a href="/docs">documentation</a>.
+    </p>
+
+    <h2 id="questions">Questions about security?</h2>
+    <p>
+      <a href="https://risesitelab.com/#contact" target="_blank" rel="noopener">Talk to sales</a> about your
+      requirements, review process or deployment needs.
+    </p>
+  </PageShell>
+</Base>

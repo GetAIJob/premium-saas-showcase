@@ -1,0 +1,65 @@
+---
+/** Shared frame of the resource pages: breadcrumbs, one H1, intro, optional mini-nav, closing CTA. */
+interface Props {
+  crumb: string;
+  h1: string;
+  parent?: { name: string; path: string };
+  toc?: { id: string; label: string }[];
+  illustrative?: boolean;
+}
+const { crumb, h1, parent, toc, illustrative = false } = Astro.props;
+const link = "inline-block py-1 text-slate-300 underline underline-offset-4 hover:text-white";
+---
+
+<div class="relative overflow-hidden">
+  <div aria-hidden="true" class="beam -top-32 -left-1/4 w-[150%] h-56"></div>
+  <article class="relative container-page max-w-3xl pt-28 md:pt-36 pb-20">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-6">
+      <ol class="flex flex-wrap items-center gap-x-2">
+        <li><a href="/" class={link}>Home</a></li>
+        {parent && <li aria-hidden="true">/</li>}
+        {parent && <li><a href={parent.path} class={link}>{parent.name}</a></li>}
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{crumb}</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-display font-semibold tracking-[-0.022em] leading-[1.05] sweep">{h1}</h1>
+    <slot name="intro" />
+
+    {illustrative && <p class="mt-4 text-sm text-slate-400">Illustrative documentation for the Lumen interface demo.</p>}
+
+    {toc && (
+      <nav aria-label="On this page" class="mt-8 glass rounded-xl px-5 py-4">
+        <p class="text-xs uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {toc.map((t) => <li><a href={`#${t.id}`} class={link}>{t.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
+
+    <div class="prose-page"><slot /></div>
+
+    <aside aria-label="Get started" class="mt-14 glass-strong edge-light rounded-2xl p-8 text-center">
+      <p class="text-slate-300">Try the workspace with one agent and one data source.</p>
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="/sign-up" class="btn-primary">Start free</a>
+        <a href="https://risesitelab.com/#contact" target="_blank" rel="noopener" class="btn-ghost">Talk to sales</a>
+      </div>
+    </aside>
+  </article>
+</div>
+
+<style is:global>
+  .prose-page h2 { margin-top: 3rem; font-size: 1.5rem; line-height: 1.25; font-weight: 600; scroll-margin-top: 6rem; }
+  .prose-page h3 { margin-top: 2rem; font-size: 1.1rem; font-weight: 600; scroll-margin-top: 6rem; }
+  .prose-page p, .prose-page ul, .prose-page ol { margin-top: 1rem; line-height: 1.75; color: #cbd5e1; }
+  .prose-page ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-page ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-page p a, .prose-page li a { color: #67e8f9; text-decoration: underline; text-underline-offset: 4px; }
+  .prose-page code:not(pre code) { font-family: var(--font-mono); font-size: 0.9em; color: #e0e7ff; overflow-wrap: anywhere; }
+  .prose-page pre { margin-top: 1rem; padding: 1rem; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.08); font-size: 0.8rem; line-height: 1.6; }
+  .prose-page table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.9rem; }
+  .prose-page th, .prose-page td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border-bottom: 1px solid rgb(255 255 255 / 0.08); color: #cbd5e1; }
+  .prose-page th { color: #f8fafc; font-weight: 600; }
+</style>
