@@ -13,13 +13,13 @@ export const brand = {
 
 export const nav = {
   links: [
-    { label: "Features", href: "#features" },
-    { label: "How it works", href: "#how-it-works" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Customers", href: "#customers" },
+    { label: "Features", href: "/#features" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Customers", href: "/#customers" },
   ],
-  cta: { label: "Start free", href: "#cta" },
-  signin: { label: "Sign in", href: "#" },
+  cta: { label: "Start free", href: "/sign-up" },
+  signin: { label: "Sign in", href: "/sign-in" },
 };
 
 export const hero = {
@@ -27,7 +27,7 @@ export const hero = {
   headline: ["Your team's", "AI command center."],
   subheadline:
     "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
-  primaryCta: { label: "Start free", href: "#cta" },
+  primaryCta: { label: "Start free", href: "/sign-up" },
   secondaryCta: { label: "See it in action", href: "#how-it-works" },
   // \u00a0 keeps "2 minutes" on one line.
   trustLine: "Free 14-day trial · No credit card · Setup in 2\u00a0minutes",
@@ -143,7 +143,7 @@ export type Tier = {
   features: string[];
   highlight: boolean;
   cta: string;
-  ctaHref?: string;
+  ctaHref: string;
 };
 
 export const pricing: Tier[] = [
@@ -161,6 +161,7 @@ export const pricing: Tier[] = [
     ],
     highlight: false,
     cta: "Start free trial",
+    ctaHref: "/sign-up?plan=starter",
   },
   {
     name: "Team",
@@ -179,6 +180,7 @@ export const pricing: Tier[] = [
     ],
     highlight: true,
     cta: "Start free trial",
+    ctaHref: "/sign-up?plan=team",
   },
   {
     name: "Enterprise",
@@ -203,33 +205,46 @@ export const pricing: Tier[] = [
 export const finalCta = {
   headline: "Ready to ship at the speed of thought?",
   sub: "Set up your first agent in two minutes. No credit card. No commitment.",
-  primary: { label: "Start your free 14-day trial", href: "#" },
+  primary: { label: "Start your free 14-day trial", href: "/sign-up" },
   secondary: { label: "Talk to sales", href: "https://risesitelab.com/#contact" },
 };
 
 export const footer = {
-  product: [
-    { label: "Features", href: "#features" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Changelog", href: "#" },
-    { label: "Roadmap", href: "#" },
-  ],
-  company: [
-    { label: "About", href: "#" },
-    { label: "Customers", href: "#customers" },
-    { label: "Careers", href: "#" },
-    { label: "Press", href: "#" },
-  ],
-  legal: [
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
-    { label: "Security", href: "#" },
-    { label: "DPA", href: "#" },
+  columns: [
+    {
+      title: "Product",
+      links: [
+        { label: "Features", href: "/#features" },
+        { label: "Pricing", href: "/#pricing" },
+        { label: "Changelog", href: "/changelog" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About", href: "/about" },
+        { label: "Customers", href: "/#customers" },
+        { label: "Contact", href: "https://risesitelab.com/#contact" },
+      ],
+    },
+    {
+      title: "Legal",
+      links: [
+        { label: "Privacy", href: "/privacy" },
+        { label: "Terms", href: "/terms" },
+      ],
+    },
   ],
   copyright: `© ${new Date().getFullYear()} Lumen Labs · All rights reserved.`,
-  social: [
-    { label: "X", href: "#", icon: "x" },
-    { label: "GitHub", href: "#", icon: "github" },
-    { label: "LinkedIn", href: "#", icon: "linkedin" },
-  ],
 };
+
+/** Dated product updates, newest first. */
+export const changelog: { date: string; label: string; tag: "New" | "Improved" | "Fixed"; title: string; text: string }[] = [
+  { date: "2026-12-08", label: "8 December 2026", tag: "New", title: "Multi-model routing, private models included", text: "Route each task across Claude, GPT, Llama and your private models from one place. Set a fallback so a pipeline keeps running when a model is unavailable." },
+  { date: "2026-11-19", label: "19 November 2026", tag: "Improved", title: "Policy checks in the audit trail", text: "Each traced action now sits next to the policy check applied to its output, so reviewers see what happened and why it was allowed." },
+  { date: "2026-11-03", label: "3 November 2026", tag: "New", title: "Workflow retries and branching", text: "Branch a workflow on an agent's result and retry a failed step without running the whole pipeline again." },
+  { date: "2026-10-14", label: "14 October 2026", tag: "New", title: "Knowledge indexing from Notion", text: "Connect Notion and new documents are indexed into the team knowledge graph, where any agent on your team can retrieve them." },
+  { date: "2026-09-23", label: "23 September 2026", tag: "New", title: "Live collaboration cursors", text: "See who is working on an agent or a workflow with shared cursors and comments." },
+  { date: "2026-09-02", label: "2 September 2026", tag: "Improved", title: "Latency and success metrics on the agent view", text: "The agent dashboard shows runs, average latency and success rate beside recent activity." },
+  { date: "2026-08-12", label: "12 August 2026", tag: "New", title: "Agent pipelines", text: "Compose specialized agents into pipelines that hand off context, and arrange the steps by drag and drop." },
+];

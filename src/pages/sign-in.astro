@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import DemoForm from "../components/auth/DemoForm.astro";
+---
+
+<Base
+  title="Sign In to Lumen — AI Command Center Demo | GrowthSite"
+  description="Sign-in screen of the Lumen AI command center demo. A portfolio interface by GrowthSite: no account exists and nothing you type is sent or stored."
+  canonical="https://lumen.risesitelab.com/sign-in"
+  noindex
+>
+  <div class="container-page max-w-md pt-32 md:pt-40 pb-20">
+    <h1 class="text-3xl md:text-4xl font-display font-semibold tracking-[-0.022em] leading-[1.1] text-center">Sign in to Lumen</h1>
+    <p class="mt-4 mb-8 text-center text-slate-300">Back to your agents, knowledge and workflows.</p>
+    <DemoForm mode="sign-in" />
+    <p class="mt-6 text-center text-sm text-slate-400">
+      New to Lumen? <a href="/sign-up" class="inline-block py-1 text-cyan-300 underline underline-offset-4">Create a workspace</a>
+    </p>
+  </div>
+</Base>

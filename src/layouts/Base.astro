@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import Navbar from "../components/nav/Navbar.astro";
+import Footer from "../components/footer/Footer.astro";
 import GsHead from "../components/gs/GsHead.astro";
 import GsStudioStyle from "../components/gs/GsStudioStyle.astro";
 import GsDemoBar from "../components/gs/GsDemoBar.astro";
@@ -10,6 +12,7 @@ interface Props {
   canonical?: string;
   /** Home page: head metadata + JSON-LD come from the GrowthSite kit (GsHead). */
   gsHome?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -17,6 +20,7 @@ const {
   description = "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
   canonical,
   gsHome = false,
+  noindex = false,
 } = Astro.props;
 const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
 ---
@@ -36,6 +40,7 @@ const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
       <>
         <title>{title}</title>
         <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex, follow" />}
         {canonical && <link rel="canonical" href={canonical} />}
 
         <!-- Open Graph -->
@@ -66,13 +71,17 @@ const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
   </head>
   <body>
     <!-- Skip to content (a11y) -->
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-[#050816]">
+    <a href="#main" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-[#050816]">
       Skip to content
     </a>
+
+    <Navbar />
 
     <main id="main">
       <slot />
     </main>
+
+    <Footer />
 
     <!-- GrowthSite portfolio Demo Bar: direct child of <body>, outside transformed containers -->
     <GsDemoBar />

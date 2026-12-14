@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { features, howItWorks } from "../data/site";
+---
+
+<Base
+  title="About Lumen — The Operating System for AI Teams | GrowthSite"
+  description="Why Lumen exists: one workspace where teams orchestrate AI agents, share knowledge and keep every action auditable. SaaS about page built by GrowthSite studio."
+  canonical="https://lumen.risesitelab.com/about"
+>
+  <article class="container-page max-w-3xl pt-32 md:pt-40 pb-20">
+    <span class="eyebrow">About</span>
+    <h1 class="mt-4 text-4xl md:text-5xl font-display font-semibold tracking-[-0.022em] leading-[1.05]">Why Lumen exists</h1>
+    <p class="mt-6 text-lg text-slate-300 leading-[1.75]">
+      Teams adopting AI rarely lack models. What they lack is one place to run them. Lumen is the
+      operating system for AI-native teams: one workspace where agents, knowledge and workflows live together.
+    </p>
+
+    <h2 class="mt-14 text-2xl font-display font-semibold">The problem</h2>
+    <p class="mt-4 text-slate-300 leading-[1.75]">
+      A typical setup stitches together separate tools: one to orchestrate agents, another to store what
+      the team knows, a third to watch what happened, and a fourth to decide what is allowed. Context gets
+      lost at every hand-off. One agent finishes a task and the next starts from zero. When someone asks why
+      a decision was made, the answer is spread across logs, chats and documents.
+    </p>
+
+    <h2 class="mt-14 text-2xl font-display font-semibold">The approach</h2>
+    <p class="mt-4 text-slate-300 leading-[1.75]">
+      Lumen brings orchestration, knowledge, observability and governance into a single, fast interface,
+      built from six capabilities:
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {features.map((f) => (
+        <div class="glass rounded-2xl p-5">
+          <h3 class="text-base font-display font-semibold">{f.title}</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">{f.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="mt-14 text-2xl font-display font-semibold">How it works</h2>
+    <ol class="mt-6 space-y-4">
+      {howItWorks.map((s) => (
+        <li class="glass rounded-2xl p-5">
+          <h3 class="text-base font-display font-semibold">
+            <span class="mr-2 font-mono text-sm text-cyan-300">{s.step}</span>{s.title}
+          </h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">{s.description}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-14 text-2xl font-display font-semibold">Get started</h2>
+    <p class="mt-4 text-slate-300 leading-[1.75]">
+      Start with one agent and one data source, then grow the pipeline as your team does. The trial is free
+      for 14 days. For security, scale and custom workflows, talk to sales. To see what changed recently,
+      read the <a href="/changelog" class="text-cyan-300 underline underline-offset-4">Lumen changelog</a>.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="/sign-up" class="btn-primary">Start free</a>
+      <a href="https://risesitelab.com/#contact" target="_blank" rel="noopener" class="btn-ghost">Talk to sales</a>
+    </div>
+  </article>
+</Base>

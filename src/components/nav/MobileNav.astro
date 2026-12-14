@@ -1,0 +1,69 @@
+---
+import { nav } from "../../data/site";
+const rows = [...nav.links, nav.signin];
+---
+
+<!-- Mobile sheet. A sibling of <header>, not a child: the header's backdrop-filter would otherwise
+     become the containing block of these fixed layers once the page is scrolled. -->
+<div id="mobile-nav-sheet" class="md:hidden" inert>
+  <div id="nav-backdrop" class="fixed inset-0 z-[48] bg-[#050816]/80 backdrop-blur-md"></div>
+  <nav
+    id="mobile-nav"
+    aria-label="Mobile"
+    class="fixed top-20 left-4 right-4 z-[49] glass-strong rounded-2xl p-4 max-h-[calc(100dvh-6rem)] overflow-y-auto"
+  >
+    <ul class="flex flex-col gap-1">
+      {rows.map((l) => (
+        <li>
+          <a href={l.href} class="block px-4 py-3 text-base text-slate-200 hover:text-white hover:bg-white/[0.04] rounded-xl transition-colors">
+            {l.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a href={nav.cta.href} class="btn-primary w-full">{nav.cta.label}</a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<style is:global>
+  #mobile-nav-sheet { visibility: hidden; opacity: 0; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+  html[data-nav-open] #mobile-nav-sheet { visibility: visible; opacity: 1; transition: opacity 0.2s ease; }
+  .nav-close-icon, html[data-nav-open] .nav-open-icon { display: none; }
+  html[data-nav-open] .nav-close-icon { display: inline; }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("nav-toggle");
+  const sheet = document.getElementById("mobile-nav-sheet");
+  if (toggle && sheet) {
+    const outside = () => [document.getElementById("main"), document.getElementById("site-footer")];
+    const isOpen = () => root.hasAttribute("data-nav-open");
+    const set = (open: boolean, returnFocus = false) => {
+      root.toggleAttribute("data-nav-open", open);
+      sheet.toggleAttribute("inert", !open);
+      outside().forEach((el) => el?.toggleAttribute("inert", open));
+      document.body.style.overflow = open ? "hidden" : "";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) requestAnimationFrame(() => sheet.querySelector("a")?.focus());
+      else if (returnFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => set(!isOpen(), true));
+    document.getElementById("nav-backdrop")?.addEventListener("click", () => set(false, true));
+    sheet.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") return set(false, true);
+      if (e.key !== "Tab") return;
+      const items = [toggle, ...sheet.querySelectorAll("a")];
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    });
+    matchMedia("(min-width: 768px)").addEventListener("change", (e) => e.matches && isOpen() && set(false));
+    addEventListener("pageshow", () => isOpen() && set(false));
+  }
+</script>

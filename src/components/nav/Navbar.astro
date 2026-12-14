@@ -1,6 +1,6 @@
 ---
 import { nav, brand } from "../../data/site";
-import MobileMenu from "./MobileMenu";
+import MobileNav from "./MobileNav.astro";
 ---
 
 <header
@@ -43,10 +43,24 @@ import MobileMenu from "./MobileMenu";
           <path d="M3 8h10M9 4l4 4-4 4" />
         </svg>
       </a>
-      <MobileMenu client:idle />
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/[0.04] border border-white/[0.08] text-white hover:bg-white/[0.08] transition-colors"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path class="nav-open-icon" d="M4 7h16M4 17h16" />
+          <path class="nav-close-icon" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<MobileNav />
 
 <script is:inline>
   (function () {

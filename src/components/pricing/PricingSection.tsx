@@ -132,8 +132,8 @@ export default function PricingSection() {
                 )}
 
                 <a
-                  href={tier.ctaHref ?? "#"}
-                  {...(tier.ctaHref ? { target: "_blank", rel: "noopener" } : {})}
+                  href={tier.ctaHref}
+                  {...(tier.ctaHref.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                   className={`mt-6 block text-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
                 >
                   {tier.cta}
