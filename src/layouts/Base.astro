@@ -2,27 +2,17 @@
 import "../styles/global.css";
 import Navbar from "../components/nav/Navbar.astro";
 import Footer from "../components/footer/Footer.astro";
-import GsHead from "../components/gs/GsHead.astro";
+import Seo from "../components/Seo.astro";
+import type { SeoKey } from "../data/seo";
 import GsStudioStyle from "../components/gs/GsStudioStyle.astro";
 import GsDemoBar from "../components/gs/GsDemoBar.astro";
 
 interface Props {
-  title?: string;
-  description?: string;
-  canonical?: string;
-  /** Home page: head metadata + JSON-LD come from the GrowthSite kit (GsHead). */
-  gsHome?: boolean;
-  noindex?: boolean;
+  /** Key into src/data/seo.ts. */
+  page: SeoKey;
 }
 
-const {
-  title = "Lumen — Your team's AI command center",
-  description = "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
-  canonical,
-  gsHome = false,
-  noindex = false,
-} = Astro.props;
-const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
+const { page } = Astro.props;
 ---
 
 <!doctype html>
@@ -34,30 +24,7 @@ const ogImage = "https://lumen.risesitelab.com/og/og-lumen.png";
     <meta name="theme-color" content="#050816" />
     <meta name="color-scheme" content="dark" />
 
-    {gsHome ? (
-      <GsHead />
-    ) : (
-      <>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        {noindex && <meta name="robots" content="noindex, follow" />}
-        {canonical && <link rel="canonical" href={canonical} />}
-
-        <!-- Open Graph -->
-        <meta property="og:type" content="website" />
-        {canonical && <meta property="og:url" content={canonical} />}
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:site_name" content="Lumen" />
-
-        <!-- Twitter -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={ogImage} />
-      </>
-    )}
+    <Seo page={page} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />

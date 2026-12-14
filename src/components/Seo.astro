@@ -1,0 +1,66 @@
+---
+import { seo, HOME_OG, SITE_URL, type PageSeo, type SeoKey } from "../data/seo";
+import { GS_JSONLD, GS_JSONLD_STRING } from "../gs/gs.generated";
+
+interface Props { page: SeoKey }
+const { page } = Astro.props;
+const p: PageSeo = seo[page];
+const url = p.path ? new URL(p.path, SITE_URL).href : undefined;
+const image = p.ogImage ?? HOME_OG.image;
+const alt = p.ogAlt ?? HOME_OG.alt;
+
+function jsonLd() {
+  if (page === "home") return GS_JSONLD_STRING;
+  if (!p.schema || !url) return null;
+  // Reuse the studio Organization and site WebSite nodes of the home graph so every @id resolves.
+  const [org, website] = GS_JSONLD["@graph"];
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      { "@type": "WebSite", "@id": website["@id"], url: website.url, name: website.name, inLanguage: "en", publisher: website.publisher },
+      {
+        "@type": p.schema,
+        "@id": `${url}#webpage`,
+        url,
+        name: p.title,
+        description: p.description,
+        inLanguage: "en",
+        isPartOf: { "@id": website["@id"] },
+        primaryImageOfPage: { "@type": "ImageObject", url: image, width: 1200, height: 630 },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: p.crumb, item: url },
+        ],
+      },
+    ],
+  }).replace(/</g, "\\u003c");
+}
+const ld = jsonLd();
+---
+
+<title>{p.title}</title>
+<meta name="description" content={p.description} />
+{p.noindex && <meta name="robots" content="noindex, follow" />}
+{url && <link rel="canonical" href={url} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lumen" />
+<meta property="og:locale" content="en_US" />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:title" content={p.title} />
+<meta property="og:description" content={p.description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={p.title} />
+<meta name="twitter:description" content={p.description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
+{ld && <script type="application/ld+json" is:inline set:html={ld} />}
