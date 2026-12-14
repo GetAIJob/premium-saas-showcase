@@ -1,5 +1,5 @@
 ---
-import { trustLogos } from "../../lib/content";
+import { trustLogos } from "../../data/site";
 ---
 
 <section class="relative py-16 md:py-20" aria-labelledby="trust-heading">
@@ -11,7 +11,7 @@ import { trustLogos } from "../../lib/content";
     <ul class="reveal flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-16">
       {trustLogos.map((logo) => (
         <li class="flex items-center gap-2.5 text-slate-400 hover:text-slate-200 transition-colors duration-300">
-          <svg viewBox="0 0 36 22" width="28" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 36 22" width="28" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d={logo.path} />
           </svg>
           <span class="text-sm md:text-base font-medium tracking-tight">{logo.name}</span>

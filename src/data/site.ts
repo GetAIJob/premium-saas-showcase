@@ -23,18 +23,19 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Now in private preview",
+  eyebrow: "New: multi-model routing",
   headline: ["Your team's", "AI command center."],
   subheadline:
     "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
   primaryCta: { label: "Start free", href: "#cta" },
   secondaryCta: { label: "See it in action", href: "#how-it-works" },
-  trustLine: "Free 14-day trial · No credit card · Setup in 2 minutes",
+  // \u00a0 keeps "2 minutes" on one line.
+  trustLine: "Free 14-day trial · No credit card · Setup in 2\u00a0minutes",
 };
 
 export const trustLogos = [
-  { name: "Northwind", path: "M2 18 L10 4 L18 18 L26 4 L34 18" },
-  { name: "Helios", path: "M4 18 a8 8 0 1 1 16 0 M12 4 v14" },
+  { name: "Kestrel Data", path: "M2 18 L10 4 L18 18 L26 4 L34 18" },
+  { name: "Ashgrove Labs", path: "M4 18 a8 8 0 1 1 16 0 M12 4 v14" },
   { name: "Vertex Labs", path: "M2 16 L10 4 L18 16 H2 Z" },
   { name: "Quanta", path: "M3 10 a7 7 0 1 1 14 0 a7 7 0 1 1 -14 0 M14 14 L19 19" },
   { name: "Forge", path: "M3 4 H17 V8 H7 V14 H15 V18 H3 Z" },
@@ -73,7 +74,7 @@ export const features = [
   {
     title: "Audit & guardrails",
     description:
-      "Every action traced. Every output policy-checked. SOC 2 ready from day one.",
+      "Every action traced. Every output policy-checked. SOC 2 Type II controls from day one.",
     span: "",
     icon: "shield",
   },
@@ -113,7 +114,7 @@ export const testimonials = [
       "We replaced four separate tools with one Lumen workspace. Our agents now hand off context instead of losing it.",
     name: "Mira Adeyemi",
     role: "Head of AI Ops",
-    company: "Northwind",
+    company: "Kestrel Data",
     initials: "MA",
   },
   {

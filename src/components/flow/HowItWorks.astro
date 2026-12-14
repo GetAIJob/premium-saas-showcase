@@ -1,5 +1,5 @@
 ---
-import { howItWorks } from "../../lib/content";
+import { howItWorks } from "../../data/site";
 ---
 
 <section id="how-it-works" class="section relative">
@@ -28,20 +28,20 @@ import { howItWorks } from "../../lib/content";
               <span class="text-sm font-mono text-cyan-300/80">{s.step}</span>
               <span class="w-10 h-10 rounded-full glass-strong flex items-center justify-center text-cyan-200">
                 {i === 0 && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                     <path d="M9 4 H5 a2 2 0 0 0 -2 2 v12 a2 2 0 0 0 2 2 h14 a2 2 0 0 0 2 -2 V6 a2 2 0 0 0 -2 -2 H15"/>
                     <path d="M9 4 v6 H15 V4"/>
                   </svg>
                 )}
                 {i === 1 && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                     <circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/>
                     <circle cx="12" cy="18" r="2"/>
                     <path d="M6 6 L12 18 M18 6 L12 18"/>
                   </svg>
                 )}
                 {i === 2 && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                     <path d="M5 12 L19 12 M13 6 L19 12 L13 18"/>
                   </svg>
                 )}

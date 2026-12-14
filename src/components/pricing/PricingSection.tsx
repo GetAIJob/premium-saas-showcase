@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
-import { pricing, type Tier } from "../../lib/content";
+import { pricing, type Tier } from "../../data/site";
 
 type Billing = "monthly" | "yearly";
 
@@ -153,7 +153,7 @@ export default function PricingSection() {
         </div>
 
         <p className="reveal text-center text-sm text-slate-500 mt-10">
-          All plans include unlimited team members, GitHub login, and email support.
+          All plans include unlimited team members and GitHub login.
         </p>
       </div>
     </section>
