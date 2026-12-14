@@ -7,7 +7,7 @@ Dark luxury aesthetic, glassmorphism surfaces, smooth motion, fast performance.
 
 ## Stack
 
-- **Astro 5** — server-first, minimal JS
+- **Astro 7** — server-first, minimal JS
 - **Tailwind CSS v4** — CSS-first `@theme` config
 - **framer-motion** — hero mesh background only
 - **Vanilla scripts** — pricing toggle, mobile sheet, demo sign-in/sign-up forms

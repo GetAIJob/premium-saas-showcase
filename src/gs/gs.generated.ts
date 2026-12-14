@@ -3,8 +3,8 @@
 export const GS_STUDIO_URL = "https://risesitelab.com/";
 export const GS_CONTACT_URL = "https://risesitelab.com/#contact";
 export const GS_HOME = {
-  title: "Lumen — AI Command Center SaaS Demo (Astro 5) | GrowthSite",
-  description: "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
+  title: "Lumen — AI Command Center SaaS Demo (Astro 7) | GrowthSite",
+  description: "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
   canonical: "https://lumen.risesitelab.com/",
   siteName: "Lumen",
   locale: "en_US",
@@ -25,7 +25,7 @@ export const GS_JSONLD = {
       "@id": "https://lumen.risesitelab.com/#website",
       "url": "https://lumen.risesitelab.com/",
       "name": "Lumen",
-      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
+      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://risesitelab.com/#organization"
@@ -35,8 +35,8 @@ export const GS_JSONLD = {
       "@type": "WebPage",
       "@id": "https://lumen.risesitelab.com/#webpage",
       "url": "https://lumen.risesitelab.com/",
-      "name": "Lumen — AI Command Center SaaS Demo (Astro 5) | GrowthSite",
-      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
+      "name": "Lumen — AI Command Center SaaS Demo (Astro 7) | GrowthSite",
+      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://lumen.risesitelab.com/#website"
@@ -55,11 +55,11 @@ export const GS_JSONLD = {
       "@type": "CreativeWork",
       "@id": "https://lumen.risesitelab.com/#work",
       "name": "Lumen",
-      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
+      "description": "Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.",
       "url": "https://lumen.risesitelab.com/",
       "image": "https://lumen.risesitelab.com/og/og-lumen.png",
       "genre": "SaaS marketing website",
-      "keywords": "AI SaaS website, Astro 5, Tailwind CSS v4, product mockup",
+      "keywords": "AI SaaS website, Astro 7, Tailwind CSS v4, product mockup",
       "inLanguage": "en",
       "creator": {
         "@id": "https://risesitelab.com/#organization"
@@ -70,6 +70,6 @@ export const GS_JSONLD = {
     }
   ]
 } as const;
-export const GS_JSONLD_STRING = "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://risesitelab.com/#organization\",\"name\":\"GrowthSite\",\"url\":\"https://risesitelab.com/\"},{\"@type\":\"WebSite\",\"@id\":\"https://lumen.risesitelab.com/#website\",\"url\":\"https://lumen.risesitelab.com/\",\"name\":\"Lumen\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"inLanguage\":\"en\",\"publisher\":{\"@id\":\"https://risesitelab.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://lumen.risesitelab.com/#webpage\",\"url\":\"https://lumen.risesitelab.com/\",\"name\":\"Lumen — AI Command Center SaaS Demo (Astro 5) | GrowthSite\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"inLanguage\":\"en\",\"isPartOf\":{\"@id\":\"https://lumen.risesitelab.com/#website\"},\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://lumen.risesitelab.com/og/og-lumen.png\",\"width\":1200,\"height\":630},\"mainEntity\":{\"@id\":\"https://lumen.risesitelab.com/#work\"}},{\"@type\":\"CreativeWork\",\"@id\":\"https://lumen.risesitelab.com/#work\",\"name\":\"Lumen\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 5 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"url\":\"https://lumen.risesitelab.com/\",\"image\":\"https://lumen.risesitelab.com/og/og-lumen.png\",\"genre\":\"SaaS marketing website\",\"keywords\":\"AI SaaS website, Astro 5, Tailwind CSS v4, product mockup\",\"inLanguage\":\"en\",\"creator\":{\"@id\":\"https://risesitelab.com/#organization\"},\"publisher\":{\"@id\":\"https://risesitelab.com/#organization\"}}]}";
+export const GS_JSONLD_STRING = "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://risesitelab.com/#organization\",\"name\":\"GrowthSite\",\"url\":\"https://risesitelab.com/\"},{\"@type\":\"WebSite\",\"@id\":\"https://lumen.risesitelab.com/#website\",\"url\":\"https://lumen.risesitelab.com/\",\"name\":\"Lumen\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"inLanguage\":\"en\",\"publisher\":{\"@id\":\"https://risesitelab.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://lumen.risesitelab.com/#webpage\",\"url\":\"https://lumen.risesitelab.com/\",\"name\":\"Lumen — AI Command Center SaaS Demo (Astro 7) | GrowthSite\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"inLanguage\":\"en\",\"isPartOf\":{\"@id\":\"https://lumen.risesitelab.com/#website\"},\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://lumen.risesitelab.com/og/og-lumen.png\",\"width\":1200,\"height\":630},\"mainEntity\":{\"@id\":\"https://lumen.risesitelab.com/#work\"}},{\"@type\":\"CreativeWork\",\"@id\":\"https://lumen.risesitelab.com/#work\",\"name\":\"Lumen\",\"description\":\"Dark-mode AI agent command center SaaS demo with a live product mockup, built on Astro 7 and Tailwind CSS v4. Portfolio concept by GrowthSite.\",\"url\":\"https://lumen.risesitelab.com/\",\"image\":\"https://lumen.risesitelab.com/og/og-lumen.png\",\"genre\":\"SaaS marketing website\",\"keywords\":\"AI SaaS website, Astro 7, Tailwind CSS v4, product mockup\",\"inLanguage\":\"en\",\"creator\":{\"@id\":\"https://risesitelab.com/#organization\"},\"publisher\":{\"@id\":\"https://risesitelab.com/#organization\"}}]}";
 export const GS_BAR = {"desktopText":"GrowthSite portfolio demo","mobileText":"GS demo —","linkText":"Contact ↗","ariaLabel":"GrowthSite portfolio demo"} as const;
 export const GS_CREDIT = { prefix: "Built by ", text: "GrowthSite", href: GS_STUDIO_URL } as const;
