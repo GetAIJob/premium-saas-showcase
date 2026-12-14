@@ -1,0 +1,140 @@
+---
+import { pricing, billingCaption } from "../../data/site";
+---
+
+<section id="pricing" class="section relative">
+  <div class="container-page">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12 md:mb-14 reveal">
+      <span class="eyebrow">
+        <span class="w-1 h-1 rounded-full bg-cyan-300"></span>
+        Pricing
+      </span>
+      <h2 class="mt-4 text-4xl md:text-5xl lg:text-6xl font-display font-semibold tracking-[-0.022em] leading-[1.05]">
+        Simple pricing.{" "}
+        <br />
+        <span class="text-gradient">Built to scale with you.</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-300 max-w-xl mx-auto">
+        Start free for 14 days. Cancel anytime. Upgrade when you outgrow your tier — never before.
+      </p>
+    </div>
+
+    <!-- Toggle -->
+    <div class="reveal flex justify-center mb-10">
+      <div id="billing-toggle" role="group" aria-label="Billing period" class="relative inline-flex p-1 rounded-full glass border-white/[0.08]">
+        {(["monthly", "yearly"] as const).map((b) => (
+          <button
+            type="button"
+            data-billing={b}
+            aria-pressed={b === "yearly" ? "true" : "false"}
+            class="group px-5 py-2 text-sm font-medium rounded-full cursor-pointer transition-colors text-slate-300 aria-pressed:bg-white aria-pressed:text-[#050816]"
+          >
+            {b === "monthly" ? "Monthly" : "Yearly"}
+            {b === "yearly" && (
+              <span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-400/10 text-cyan-300 group-aria-pressed:bg-[#050816]">
+                −20%
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+    <p id="billing-status" class="sr-only" aria-live="polite"></p>
+
+    <!-- Tiers -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
+      {pricing.map((tier, i) => (
+        <article
+                    class={`reveal relative rounded-2xl p-7 md:p-8 transition-all duration-500 ${
+            tier.highlight
+              ? "bg-white/[0.04] border border-transparent hover:-translate-y-1"
+              : "glass hover:border-white/[0.16] hover:-translate-y-1"
+          }`}
+          style={`transition-delay: ${i * 100}ms`}
+        >
+          <!-- Highlighted gradient border -->
+          {tier.highlight && (
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 rounded-2xl p-[1px] bg-gradient-to-br from-indigo-400/60 via-blue-400/40 to-cyan-300/60"
+              style="-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"
+            />
+          )}
+
+          <div class="relative">
+            {tier.highlight && (
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 mb-4 rounded-full text-[11px] font-semibold tracking-wide bg-gradient-brand text-[#050816]">
+                <svg aria-hidden="true" viewBox="0 0 12 12" class="w-3 h-3" fill="currentColor"><path d="M6 0l1.6 4.2L12 4.6 8.6 7.4 9.8 12 6 9.6 2.2 12l1.2-4.6L0 4.6l4.4-.4z"/></svg>
+                Most popular
+              </div>
+            )}
+
+            <h3 class="text-xl font-display font-semibold tracking-tight">{tier.name}</h3>
+            <p class="mt-1.5 text-sm text-slate-400 min-h-[2.6rem]">{tier.description}</p>
+
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span
+                class="text-5xl font-display font-semibold tracking-[-0.03em]"
+                data-monthly={typeof tier.monthly === "number" ? `$${tier.monthly}` : undefined}
+                data-yearly={typeof tier.yearly === "number" ? `$${tier.yearly}` : undefined}
+              >
+                {typeof tier.yearly === "number" ? `$${tier.yearly}` : "Custom"}
+              </span>
+              {typeof tier.yearly === "number" && <span class="text-sm text-slate-500">/ user / mo</span>}
+            </div>
+            {typeof tier.yearly === "number" && (
+              <div class="mt-1 text-xs text-slate-500" data-monthly={billingCaption.monthly} data-yearly={billingCaption.yearly}>
+                {billingCaption.yearly}
+              </div>
+            )}
+
+            <a
+              href={tier.ctaHref}
+              {...(tier.ctaHref.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              class={`mt-6 block text-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
+            >
+              {tier.cta}
+            </a>
+
+            <ul class="mt-7 space-y-3 text-sm text-slate-300">
+              {tier.features.map((f) => (
+                <li class="flex items-start gap-2.5">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" class="w-4 h-4 text-cyan-300 flex-none mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8" /></svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="reveal text-center text-sm text-slate-500 mt-10">
+      All plans include unlimited team members and GitHub login.
+    </p>
+  </div>
+</section>
+
+<script>
+  const toggle = document.getElementById("billing-toggle");
+  const buttons = [...(toggle?.querySelectorAll("button") ?? [])];
+  const status = document.getElementById("billing-status");
+  const select = (btn: HTMLButtonElement) => {
+    const period = btn.dataset.billing as "monthly" | "yearly";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll<HTMLElement>("#pricing [data-monthly]").forEach((el) => (el.textContent = el.dataset[period] ?? ""));
+    if (status) status.textContent = `Showing ${period} prices`;
+  };
+  buttons.forEach((b, i) => {
+    b.addEventListener("click", () => select(b));
+    b.addEventListener("keydown", (e) => {
+      const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = buttons[(i + step + buttons.length) % buttons.length];
+      next.focus();
+      select(next);
+    });
+  });
+</script>

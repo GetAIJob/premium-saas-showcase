@@ -135,6 +135,14 @@ export const testimonials = [
   },
 ];
 
+/** Billing config (USD per user per month). Components read prices only from here. */
+export const prices = {
+  starter: { monthly: 19, yearly: 15 },
+  team: { monthly: 79, yearly: 63 },
+} as const;
+
+export const billingCaption = { monthly: "billed monthly", yearly: "billed annually" } as const;
+
 export type Tier = {
   name: string;
   monthly: number | "custom";
@@ -149,8 +157,7 @@ export type Tier = {
 export const pricing: Tier[] = [
   {
     name: "Starter",
-    monthly: 19,
-    yearly: 15,
+    ...prices.starter,
     description: "For solo operators and small teams getting started.",
     features: [
       "Up to 3 agents",
@@ -165,8 +172,7 @@ export const pricing: Tier[] = [
   },
   {
     name: "Team",
-    monthly: 79,
-    yearly: 63,
+    ...prices.team,
     description: "For growing teams shipping AI workflows in production.",
     features: [
       "Unlimited agents",
