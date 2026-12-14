@@ -103,7 +103,7 @@ const isLarge = span.includes("col-span-2");
     )}
 
     {icon === "stack" && (
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-2">
         {["Claude", "GPT-4", "Llama", "+12"].map((m) => (
           <span class="px-3 py-2 rounded-lg glass text-xs font-mono text-slate-300 border-white/[0.08]">
             {m}
