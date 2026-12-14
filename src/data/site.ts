@@ -28,7 +28,7 @@ export const hero = {
   subheadline:
     "Orchestrate agents, knowledge, and workflows in one beautifully simple interface. Built for teams that ship at the speed of thought.",
   primaryCta: { label: "Start free", href: "/sign-up" },
-  secondaryCta: { label: "See it in action", href: "#how-it-works" },
+  secondaryCta: { label: "See it in action", href: "#features" },
   // \u00a0 keeps "2 minutes" on one line.
   trustLine: "Free 14-day trial · No credit card · Setup in 2\u00a0minutes",
 };
@@ -44,48 +44,79 @@ export const trustLogos = [
 
 export const features = [
   {
+    key: "orchestration",
     title: "Multi-agent orchestration",
     description:
       "Compose specialized agents into pipelines. Watch them collaborate, hand off context, and resolve in real time.",
-    span: "lg:col-span-2 lg:row-span-1",
-    icon: "graph",
   },
   {
+    key: "knowledge",
     title: "Team knowledge graph",
     description:
       "Every doc, conversation, and decision — instantly retrievable by any agent on your team.",
-    span: "",
-    icon: "network",
   },
   {
+    key: "workflow",
     title: "Workflow automation",
     description:
       "From trigger to delivery in seconds. Branching, retries, observability — all built in.",
-    span: "",
-    icon: "stepper",
   },
   {
+    key: "routing",
     title: "Multi-model routing",
     description:
       "Claude, GPT, Llama, your private models. Lumen picks the right one for the task.",
-    span: "",
-    icon: "stack",
   },
   {
+    key: "audit",
     title: "Audit & guardrails",
     description:
       "Every action traced. Every output policy-checked. SOC 2 Type II controls from day one.",
-    span: "",
-    icon: "shield",
   },
   {
+    key: "collaboration",
     title: "Live collaboration",
     description:
       "Cursors, comments, and shared sessions across every agent and workflow.",
-    span: "",
-    icon: "cursors",
   },
 ];
+
+/** Order of the walkthrough tabs ("Follow one request through Lumen"). */
+export const walkthroughOrder = ["orchestration", "knowledge", "routing", "workflow", "audit", "collaboration"] as const;
+
+/** Hero product mock. All numbers are illustrative values of the demo interface. */
+export const mock = {
+  url: "lumen.app/workspace/agents",
+  agent: "Triage Agent",
+  model: "claude-opus",
+  kpis: [
+    { label: "Today", value: "2,418", note: "+12.4%", tone: "text-emerald-300" },
+    { label: "Avg latency", value: "412ms", note: "-8.1%", tone: "text-cyan-300" },
+    { label: "Success", value: "99.2%", note: "SLA met", tone: "text-slate-400" },
+  ],
+  pipeline: ["Trigger", "Triage", "Researcher", "Reviewer", "Deliver"],
+  feed: [
+    { verb: "Routed", ticket: 7421, rest: "→ Researcher", dot: "bg-cyan-300", age: "12s" },
+    { verb: "Resolved", ticket: 7415, rest: "with summary", dot: "bg-indigo-300", age: "38s" },
+    { verb: "Escalated", ticket: 7408, rest: "→ human review", dot: "bg-violet-300", age: "1m" },
+    { verb: "Indexed 142 new docs from Notion", ticket: 0, rest: "", dot: "bg-emerald-300", age: "2m" },
+    { verb: "Approved", ticket: 7402, rest: "by Reviewer", dot: "bg-indigo-300", age: "3m" },
+  ],
+  activeAgents: 14,
+  actionsPerMinute: 1402,
+  summary: "Product preview: a Triage agent routes ticket 7421 to the Researcher agent, then a Reviewer approves; 14 agents active.",
+};
+
+/** "About this build" block on the home page. Stack names must match package.json. */
+export const about = {
+  title: "About this build — Architecture & Stack",
+  intro:
+    "Lumen is a concept for an AI command center where teams orchestrate agents, knowledge and workflows from one interface. The site is built around showing the product instead of describing it: a live orchestration mockup on the first screen, an interactive walkthrough that follows one request through routing, review and audit, and pricing that shows the monthly actions each plan includes next to a working monthly and yearly switch. It answers one question for a SaaS buyer: what will I actually see after I sign up?",
+  stack: ["Astro 7", "Tailwind CSS v4", "Small client-side scripts for the product mockup, the walkthrough and the pricing controls"],
+  outro:
+    "Astro ships HTML first and loads JavaScript only where the page is interactive, which keeps the marketing pages light. The design is dark, with a glow-and-beam motif, a skip link and visible focus states. Motion is limited to scroll reveals, the activity feed, the pipeline and the walkthrough visuals, and all of it stops under prefers-reduced-motion.",
+  cta: "Need a fast, product-led SaaS website?",
+};
 
 export const howItWorks = [
   {
@@ -143,7 +174,13 @@ export const prices = {
 
 export const billingCaption = { monthly: "billed monthly", yearly: "billed annually" } as const;
 
+/** Monthly actions included per plan; null = unlimited. */
+export const allowance = { starter: 10000, team: 250000, enterprise: null } as const;
+/** Estimator default, server-rendered. */
+export const estimatorDefault = 40000;
+
 export type Tier = {
+  key: keyof typeof allowance;
   name: string;
   monthly: number | "custom";
   yearly: number | "custom";
@@ -156,6 +193,7 @@ export type Tier = {
 
 export const pricing: Tier[] = [
   {
+    key: "starter",
     name: "Starter",
     ...prices.starter,
     description: "For solo operators and small teams getting started.",
@@ -171,6 +209,7 @@ export const pricing: Tier[] = [
     ctaHref: "/sign-up?plan=starter",
   },
   {
+    key: "team",
     name: "Team",
     ...prices.team,
     description: "For growing teams shipping AI workflows in production.",
@@ -189,6 +228,7 @@ export const pricing: Tier[] = [
     ctaHref: "/sign-up?plan=team",
   },
   {
+    key: "enterprise",
     name: "Enterprise",
     monthly: "custom",
     yearly: "custom",
@@ -226,6 +266,15 @@ export const footer = {
       ],
     },
     {
+      title: "Resources",
+      links: [
+        { label: "Docs", href: "/docs" },
+        { label: "API", href: "/api" },
+        { label: "Blog", href: "/blog" },
+        { label: "Status", href: "/status" },
+      ],
+    },
+    {
       title: "Company",
       links: [
         { label: "About", href: "/about" },
@@ -238,6 +287,7 @@ export const footer = {
       links: [
         { label: "Privacy", href: "/privacy" },
         { label: "Terms", href: "/terms" },
+        { label: "Security", href: "/security" },
       ],
     },
   ],

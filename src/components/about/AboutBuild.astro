@@ -1,0 +1,21 @@
+---
+import { about } from "../../data/site";
+---
+
+<section aria-labelledby="about-build-title" class="pt-4 pb-20">
+  <div class="container-page">
+    <div class="max-w-[68ch] mx-auto border-t border-white/10 pt-12">
+      <h2 id="about-build-title" class="text-2xl font-display font-semibold">{about.title}</h2>
+      <p class="mt-4 text-slate-300 leading-[1.75]">{about.intro}</p>
+      <p class="mt-6 font-display font-semibold text-white">Stack</p>
+      <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-300">
+        {about.stack.map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="mt-6 text-slate-300 leading-[1.75]">{about.outro}</p>
+      <p class="mt-6 text-slate-300">
+        {about.cta}{" "}
+        <a href="https://risesitelab.com/#contact" target="_blank" rel="noopener" class="text-cyan-300 underline underline-offset-4">Contact GrowthSite</a>.
+      </p>
+    </div>
+  </div>
+</section>
