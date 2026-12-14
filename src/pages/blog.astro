@@ -11,7 +11,9 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.date.getTime()
   <PageShell crumb="Blog" h1="Blog">
     <p slot="intro" class="mt-6 text-lg text-slate-300 leading-[1.75]">
       Notes on running AI agents in production: how to keep a record of what they do, how to choose models
-      for different tasks, and where people should stay involved.
+      for different tasks, and where people should stay involved. The articles are written for the person who
+      has to answer for the work: the operations lead or engineer who builds a pipeline and then needs to
+      explain what it did.
     </p>
 
     {posts.map((post) => (

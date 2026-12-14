@@ -12,7 +12,7 @@ export default defineConfig({
     build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
     // /privacy → privacy.html so Cloudflare Pages serves the canonical URL without a trailing-slash redirect
     format: 'file',
   },

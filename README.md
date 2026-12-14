@@ -7,41 +7,37 @@ Dark luxury aesthetic, glassmorphism surfaces, smooth motion, fast performance.
 
 ## Stack
 
-- **Astro 7** — server-first, minimal JS
+- **Astro 7** — static HTML first, no UI framework
 - **Tailwind CSS v4** — CSS-first `@theme` config
-- **framer-motion** — hero mesh background only
-- **Vanilla scripts** — pricing toggle, mobile sheet, demo sign-in/sign-up forms
-- **TypeScript** — strict mode
-- **React 18** — only as the island runtime for framer-motion components
+- **Vanilla scripts** — hero mock feed, walkthrough tabs, pricing toggle and estimator, mobile sheet, demo forms
+- **Content collections** — blog posts in `src/content/blog`
+- **TypeScript** — strict mode, checked with `astro check`
 
 ## Pages
 
-- `/` — landing (Hero, Trust, Features, How it works, Customers, Pricing, CTA, Footer)
-- `/about`, `/changelog` — product pages
+- `/` — hero with live product mock, trust strip, walkthrough, how it works, customers, pricing, CTA, About this build
+- `/docs`, `/api`, `/blog` (+ 2 articles), `/status`, `/security` — illustrative product pages
+- `/about`, `/changelog`, `/privacy`, `/terms`
 - `/sign-in`, `/sign-up` — demo forms (nothing is sent; `noindex`)
-- `/privacy` — Privacy Policy
-- `/terms` — Terms of Service
 
 ## Architecture
 
 ```
 src/
 ├── components/
-│   ├── nav/        Navbar.astro, MobileNav.astro
-│   ├── hero/       Hero.astro, MeshBackground.tsx, DashboardPreview.astro
-│   ├── trust/      LogoRow.astro
-│   ├── features/   BentoGrid.astro, BentoCard.astro
-│   ├── flow/       HowItWorks.astro
-│   ├── proof/      Testimonials.astro
-│   ├── pricing/    PricingSection.astro (interactive toggle)
-│   ├── cta/        FinalCTA.astro
-│   ├── footer/     Footer.astro
-│   └── ui/         Cursor.tsx (desktop only)
+│   ├── hero/       Hero.astro, AgentMock.astro
+│   ├── features/   Walkthrough.astro, StepVisual.astro
+│   ├── pricing/    PricingSection.astro (billing toggle, actions estimator)
+│   ├── page/       PageShell.astro (breadcrumbs, H1, CTA band)
+│   └── ...         nav, trust, flow, proof, cta, footer, about
+├── content/blog/   Markdown posts (schema in content.config.ts)
+├── data/           site.ts (copy, prices, mock data), seo.ts (metadata, sitemap), blog.ts
 ├── layouts/        Base.astro
-├── data/           site.ts (copy, prices, changelog), seo.ts (metadata, sitemap)
-├── pages/          index, about, changelog, sign-in, sign-up, privacy, terms, 404, sitemap.xml.ts
-└── styles/         global.css (Tailwind v4 + design tokens)
+├── pages/
+└── styles/         global.css (tokens, beam motif, self-hosted Inter)
 ```
+
+A new blog post needs a Markdown file, an entry in `seo.ts` (`postSeoKeys`) and an OG image.
 
 ## Design tokens (Plasma palette)
 
@@ -53,16 +49,18 @@ src/
 
 ## Local development
 
+Node version: see `.nvmrc`.
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321
+npx astro check
 npm run build    # produces dist/
-npm run preview
 ```
 
 ## Deployment
 
-Static-output Astro → Cloudflare Pages. See repo `.github` actions or use Wrangler:
+Cloudflare Pages direct upload (a `git push` does not deploy):
 
 ```bash
 npm run build
@@ -71,8 +69,8 @@ npx wrangler pages deploy dist/ --project-name lumen-saas --branch main
 
 ## Performance
 
-Targets: Lighthouse mobile ≥ 95 · LCP < 1.5s · TBT < 100ms · CLS < 0.05.
-Total JS gzipped: ~88 KB (mostly React + framer-motion runtime, only loaded on islands).
+Local Lighthouse mobile (December 2026): 100 performance on every indexable page, CLS 0.
+No external JavaScript files; page scripts are inlined.
 
 ## License
 

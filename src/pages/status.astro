@@ -24,25 +24,31 @@ const components = [
     </p>
 
     <table>
-      <thead><tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">State</th></tr></thead>
+      <thead><tr><th scope="col">Component</th><th scope="col" class="hidden sm:table-cell">What it does</th><th scope="col">State</th></tr></thead>
       <tbody>
         {components.map(([name, what]) => (
           <tr>
             <th scope="row">{name}</th>
-            <td>{what}</td>
+            <td class="hidden sm:table-cell">{what}</td>
             <td><span class="text-emerald-300">Operational</span></td>
           </tr>
         ))}
       </tbody>
     </table>
 
+    <p>
+      Components are listed separately because a problem in one does not always affect the others. Runs can
+      continue while new documents wait to be indexed, and the workspace can be open while an outside
+      model is slow to answer. In that last case a routing fallback keeps pipelines moving.
+    </p>
+
     <h2>Past incidents</h2>
     <p>No incidents reported.</p>
 
     <h2>If something looks wrong</h2>
     <p>
-      Check the run in your <a href="/docs">audit log</a> first: it shows the last successful step and any
-      flagged policy check. Recent product changes are listed in the <a href="/changelog">changelog</a>, and
+      Check the run in your audit log first: it shows the last successful step and any
+      flagged policy check. The <a href="/docs">documentation</a> explains what the log records, recent changes are in the <a href="/changelog">changelog</a>, and
       the <a href="/api">API reference</a> explains the error codes.
     </p>
   </PageShell>

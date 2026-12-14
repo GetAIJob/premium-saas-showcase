@@ -22,7 +22,8 @@ import PageShell from "../components/page/PageShell.astro";
     <h2 id="audit">Audit &amp; guardrails</h2>
     <p>
       Every action is traced: the agent, the context it used, the model that answered and the result. Outputs
-      are policy-checked before the pipeline continues. A flagged output goes to a person, and their decision
+      are policy-checked before the pipeline continues. Checks are written down as part of the pipeline, so
+      a reviewer can read the rule and the result together. A flagged output goes to a person, and their decision
       is recorded next to the original action, so a later review can follow the whole request. Why this
       matters is explained in <a href="/blog/audit-trail">why every agent action needs an audit trail</a>.
     </p>
@@ -39,11 +40,22 @@ import PageShell from "../components/page/PageShell.astro";
       <li>Remove access in one place when someone changes role.</li>
     </ul>
 
+    <p>
+      Access rules apply to people and to API keys in the same way, so automating a task does not widen
+      what can be reached with it.
+    </p>
+
     <h2 id="compliance">Compliance</h2>
     <p>
       The Enterprise plan includes SOC 2 Type II and a data processing agreement (DPA). The
       <a href="/privacy">privacy policy</a> describes what data is collected and why, and the
       <a href="/terms">terms of service</a> set out acceptable use of the workspace.
+    </p>
+    <p>
+      During a review, the audit log is the evidence: it shows what happened on a request, which rule
+      applied and who decided on anything that was flagged. Agree early who reads the log and how often,
+      because a record that nobody looks at will not catch a problem. Teams usually start with the flagged
+      actions, then sample ordinary ones to confirm that the rules still match the work.
     </p>
 
     <h2 id="deployment">Deployment</h2>
@@ -51,6 +63,11 @@ import PageShell from "../components/page/PageShell.astro";
       Enterprise customers can choose a self-hosted deployment, which keeps the workspace and its data in
       their own environment. Routing rules can also send sensitive tasks to a private model only, as shown in
       the <a href="/docs">documentation</a>.
+    </p>
+    <p>
+      Choosing self-hosting moves some duties to you: your team runs the environment, controls network
+      access and decides when to update. It suits organizations that already operate their own systems and
+      need data to stay inside them.
     </p>
 
     <h2 id="questions">Questions about security?</h2>

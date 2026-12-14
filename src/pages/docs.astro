@@ -90,12 +90,26 @@ policy:
       check ended. The log is where reviews start.
     </p>
 
+    <h3>Knowledge graph</h3>
+    <p>
+      Docs, conversations and decisions from your connected sources are indexed into one knowledge graph.
+      Any agent with permission can retrieve them, so an answer can draw on what the team already decided
+      instead of only on what the request says. Keep sources current and remove the ones nobody trusts:
+      an agent cannot tell that a document is out of date unless something says so.
+    </p>
+
     <h2 id="example">Example pipeline</h2>
     <p>
       This definition describes the request shown in the product preview: a new ticket is classified,
       researched and reviewed, with a routing rule and a policy check.
     </p>
     <Code code={pipeline} lang="yaml" theme="github-dark-high-contrast" wrap />
+
+    <p>
+      Read it from the top. The trigger names the event that starts a run. Each agent has one task, listed
+      in the order the work moves. Routing rules are checked in turn and the default catches everything
+      else. The policy block applies to every output and sends flagged ones to a person.
+    </p>
 
     <h2 id="next">Next steps</h2>
     <ul>

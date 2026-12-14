@@ -8,36 +8,42 @@ const endpoints = [
     id: "list-agents",
     route: "GET /agents",
     purpose: "List the agents in your workspace.",
+    detail: "Use it to check which agents are live and which model each one is set to before you build a pipeline around them. Agents your key may not access are left out of the list.",
     body: { data: [{ id: "agent-triage", status: "live", model: "claude" }] },
   },
   {
     id: "create-run",
     route: "POST /runs",
     purpose: "Start a run of a pipeline with an input.",
+    detail: "Name the pipeline and send the input it should work on. The run is queued and you receive its identifier at once, so your code does not have to wait for the agents to finish.",
     body: { id: "run_example", pipeline: "ticket-resolution", status: "queued" },
   },
   {
     id: "get-run",
     route: "GET /runs/{id}",
     purpose: "Read the status and steps of one run.",
+    detail: "The response lists each step in order with the agent that performed it and its result. A run that stopped on a flagged policy check shows where it stopped, so a person can review it.",
     body: { id: "run_example", status: "completed", steps: [{ agent: "agent-triage", result: "routed" }] },
   },
   {
     id: "create-pipeline",
     route: "POST /pipelines",
     purpose: "Create a pipeline from a trigger and a list of agents.",
+    detail: "The order of the agents is the order of the hand-offs. Routing rules and policy checks are part of the pipeline definition, so they are reviewed together with the agents they apply to.",
     body: { id: "ticket-resolution", agents: ["agent-triage", "agent-research", "agent-review"] },
   },
   {
     id: "list-models",
     route: "GET /models",
     purpose: "List the models available to routing rules.",
+    detail: "Which models appear depends on your plan and on the private models your workspace has connected. Use these identifiers in routing rules.",
     body: { data: [{ id: "claude" }, { id: "gpt" }, { id: "llama" }, { id: "private" }] },
   },
   {
     id: "audit-log",
     route: "GET /audit-log",
     purpose: "Read traced actions and their policy check results.",
+    detail: "Each entry names the action, the agent that took it and whether the policy check passed. Reading the log requires a role that includes audit access.",
     body: { data: [{ action: "route", agent: "agent-triage", policy: "passed" }] },
   },
 ];
@@ -78,7 +84,7 @@ const endpoints = [
       <tbody>
         {endpoints.map((e) => (
           <tr>
-            <td><a href={`#${e.id}`}><code>{e.route}</code></a></td>
+            <td><a href={`#${e.id}`} class="inline-block py-1"><code>{e.route}</code></a></td>
             <td>{e.purpose}</td>
           </tr>
         ))}
@@ -87,12 +93,17 @@ const endpoints = [
     {endpoints.map((e) => (
       <Fragment>
         <h3 id={e.id}><code>{e.route}</code></h3>
-        <p>{e.purpose} Example response:</p>
+        <p>{e.purpose} {e.detail}</p>
+        <p>Example response:</p>
         <Code code={JSON.stringify(e.body, null, 2)} lang="json" theme="github-dark-high-contrast" wrap />
       </Fragment>
     ))}
 
     <h2 id="errors">Errors</h2>
+    <p>
+      Error responses are JSON too, with a short message that says what was wrong with the request. Fix the
+      request before sending it again; repeating an unauthorized call will not change the answer.
+    </p>
     <p>
       The API uses standard HTTP status codes. A missing or invalid key returns 401, a key without the
       required role returns 403, and an unknown resource returns 404. See <a href="/security">security</a>

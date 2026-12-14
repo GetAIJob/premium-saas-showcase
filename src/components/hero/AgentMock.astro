@@ -59,7 +59,7 @@ const runs = [
         <div class="grid grid-cols-3 gap-2">
           {mock.kpis.map((k) => (
             <div class="glass rounded-lg p-2.5 min-w-0">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 truncate">{k.label}</div>
+              <div class="text-[10px] uppercase leading-tight sm:tracking-wider text-slate-500 min-h-[25px] sm:min-h-0">{k.label}</div>
               <div class="text-lg font-display font-semibold leading-tight mt-0.5">{k.value}</div>
               <div class={`text-[11px] ${k.tone}`}>{k.note}</div>
             </div>
@@ -82,20 +82,20 @@ const runs = [
           </svg>
         </div>
 
-        <div class="glass rounded-lg px-3 py-2.5">
+        <div class="glass rounded-lg px-2 sm:px-3 py-2.5">
           <div class="flex items-center justify-between mb-2">
             <div class="text-[11px] uppercase tracking-wider text-slate-500">Recent activity</div>
             <div class="text-[10px] font-mono text-slate-500">last 5 min</div>
           </div>
-          <ul id="mock-feed" class="h-[120px] overflow-hidden text-[12px] leading-6">
+          <ul id="mock-feed" class="h-[120px] overflow-hidden text-[11px] sm:text-[12px] leading-6">
             {mock.feed.map((f) => (
-              <li class="flex items-center gap-2.5 h-6">
+              <li class="flex items-center gap-2 sm:gap-2.5 h-6">
                 <span class={`w-1.5 h-1.5 flex-none rounded-full ${f.dot}`}></span>
                 <span class="min-w-0 truncate text-slate-300">
                   {f.verb}
                   {f.ticket > 0 && <Fragment>{" "}<span class="t font-mono text-cyan-200">#{f.ticket}</span>{" "}{f.rest}</Fragment>}
                 </span>
-                <span class="age ml-auto text-slate-500 font-mono text-[10px]">{f.age}</span>
+                <span class="age ml-auto text-slate-500 font-mono text-[10px] max-[359px]:hidden">{f.age}</span>
               </li>
             ))}
           </ul>
@@ -114,7 +114,7 @@ const runs = [
   .mock-halo { opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
     #agent-mock.is-live .mock-packet { animation: mock-packet 7s linear infinite; will-change: transform; }
-    #agent-mock.is-live .mock-halo { animation: mock-halo 7s ease-out infinite both; }
+    #agent-mock.is-live .mock-halo { animation: mock-halo 7s ease-out infinite; }
     #agent-mock.is-live li.is-new { animation: mock-feed-in 0.4s ease-out; }
   }
   @keyframes mock-packet { to { transform: translateX(272px); } }
